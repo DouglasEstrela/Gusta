@@ -63,7 +63,13 @@ async function saveTask(mutation: () => Promise<{ error: unknown }>) {
 }
 
 function revalidateTasks() {
-  for (const route of ["/", "/matriz", "/tarefas", "/caixa-de-entrada"])
+  for (const route of [
+    "/",
+    "/matriz",
+    "/tarefas",
+    "/caixa-de-entrada",
+    "/agenda",
+  ])
     revalidatePath(route);
 }
 
