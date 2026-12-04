@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { signIn } from "@/features/auth/actions";
 import { AuthForm, type AuthField } from "@/features/auth/components/auth-form";
@@ -13,11 +14,19 @@ const fields: AuthField[] = [
   },
 ];
 
-export default async function SignInPage({
-  searchParams,
-}: {
+type SignInPageProps = {
   searchParams: Promise<{ proximo?: string | string[]; erro?: string }>;
-}) {
+};
+
+export default function SignInPage(props: SignInPageProps) {
+  return (
+    <Suspense fallback={<p>Carregando…</p>}>
+      <SignInPageContent searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+async function SignInPageContent({ searchParams }: SignInPageProps) {
   const params = await searchParams;
   const next = safeRedirect(params.proximo);
 

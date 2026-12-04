@@ -1,23 +1,13 @@
 import type { ReactNode } from "react";
-import { redirect } from "next/navigation";
-import { signOut } from "@/features/auth/actions";
-import { getCurrentUser } from "@/lib/auth/current-user";
+import { Suspense } from "react";
+import { UserHeader } from "@/app/(app)/user-header";
 
-export default async function AppLayout({ children }: { children: ReactNode }) {
-  const user = await getCurrentUser();
-
-  if (!user) {
-    redirect("/entrar?proximo=%2F");
-  }
-
+export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <header>
-        <p>{user.displayName}</p>
-        <form action={signOut}>
-          <button type="submit">Sair</button>
-        </form>
-      </header>
+      <Suspense fallback={<header aria-busy="true" />}>
+        <UserHeader />
+      </Suspense>
       {children}
     </>
   );

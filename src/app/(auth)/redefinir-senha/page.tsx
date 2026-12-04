@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { updatePassword } from "@/features/auth/actions";
 import { AuthForm, type AuthField } from "@/features/auth/components/auth-form";
@@ -18,7 +19,15 @@ const fields: AuthField[] = [
   },
 ];
 
-export default async function ResetPasswordPage() {
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={<p>Carregando…</p>}>
+      <ResetPasswordForm />
+    </Suspense>
+  );
+}
+
+async function ResetPasswordForm() {
   const user = await getCurrentUser();
 
   if (!user) {
