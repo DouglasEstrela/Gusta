@@ -274,6 +274,62 @@ button {
   text-decoration: none;
 }
 
+.home-page {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 5);
+  min-width: 0;
+}
+
+.home-heading,
+.home-block,
+.home-empty-state {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.home-heading > h1,
+.home-heading > p {
+  margin-top: 0;
+}
+
+.home-block {
+  border-top: 1px solid var(--theme-border);
+  padding-top: calc(var(--theme-spacing-base) * 3);
+}
+
+.home-block-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 3);
+  justify-content: space-between;
+}
+
+.home-block-heading h2 {
+  margin-bottom: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-indicators a {
+  display: inline-block;
+  padding: calc(var(--theme-spacing-base) * 2) 0;
+}
+
+.home-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 4);
+}
+
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,

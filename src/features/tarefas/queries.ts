@@ -1,6 +1,6 @@
 import type { Tables } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
-import { isOverdue } from "@/features/tarefas/dates";
+import { isOverdue, sortTasksByRelevance } from "@/features/tarefas/dates";
 import type { Quadrant } from "@/features/tarefas/quadrants";
 
 export type Task = Tables<"tasks">;
@@ -99,24 +99,7 @@ export async function getTasks(options: TaskListOptions = {}) {
   } else if (options.order === "created") {
     tasks = [...tasks].sort((a, b) => b.created_at.localeCompare(a.created_at));
   } else {
-    tasks = [...tasks].sort((a, b) => {
-      const aOverdue = a.status === "pending" && isOverdue(a, timezone);
-      const bOverdue = b.status === "pending" && isOverdue(b, timezone);
-      if (aOverdue !== bOverdue) return aOverdue ? -1 : 1;
-      if (!a.due_date || !b.due_date) {
-        if (a.due_date !== b.due_date) return a.due_date ? -1 : 1;
-        return b.created_at.localeCompare(a.created_at);
-      }
-      const dateOrder = a.due_date.localeCompare(b.due_date);
-      if (dateOrder) return dateOrder;
-      if (a.due_time !== b.due_time) {
-        if (!a.due_time) return 1;
-        if (!b.due_time) return -1;
-        const timeOrder = a.due_time.localeCompare(b.due_time);
-        if (timeOrder) return timeOrder;
-      }
-      return b.created_at.localeCompare(a.created_at);
-    });
+    tasks = sortTasksByRelevance(tasks, timezone);
   }
 
   return { tasks, timezone };

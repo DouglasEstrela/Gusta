@@ -1,13 +1,44 @@
 import type { Metadata } from "next";
-import { EmDesenvolvimento } from "@/components/em-desenvolvimento";
+import { Suspense } from "react";
+import { getHomeData } from "@/features/inicio/queries";
+import { HomeHeader } from "@/features/inicio/components/home-header";
+import { HomeInbox } from "@/features/inicio/components/home-inbox";
+import { HomeIndicators } from "@/features/inicio/components/home-indicators";
+import { HomeMatrix } from "@/features/inicio/components/home-matrix";
+import { HomeToday } from "@/features/inicio/components/home-today";
+import { HomeErrorBoundary } from "@/features/inicio/components/home-error-boundary";
 
 export const metadata: Metadata = { title: "Início" };
 
 export default function HomePage() {
+  const data = getHomeData();
   return (
-    <>
-      <h1>Início</h1>
-      <EmDesenvolvimento />
-    </>
+    <div className="home-page">
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeHeader data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeMatrix data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeToday data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeIndicators data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeInbox data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+    </div>
   );
 }

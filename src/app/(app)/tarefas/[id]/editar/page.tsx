@@ -7,6 +7,7 @@ import { TaskForm } from "@/features/tarefas/components/task-form";
 export const metadata: Metadata = { title: "Editar tarefa" };
 
 function safeOrigin(value?: string) {
+  if (value === "/") return value;
   return value &&
     ["/matriz", "/tarefas", "/caixa-de-entrada"].some(
       (path) => value === path || value.startsWith(`${path}?`),

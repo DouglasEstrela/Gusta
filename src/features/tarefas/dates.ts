@@ -1,5 +1,10 @@
 type Deadline = { due_date: string | null; due_time: string | null };
 
+type PrioritizedTask = Deadline & {
+  status: "pending" | "done";
+  created_at: string;
+};
+
 function localParts(date: Date, timezone: string) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: timezone,
@@ -35,6 +40,31 @@ export function isOverdue(task: Deadline, timezone: string, now = new Date()) {
   };
   const [dueHour, dueMinute] = task.due_time.slice(0, 5).split(":").map(Number);
   return hour * 60 + minute > dueHour * 60 + dueMinute;
+}
+
+export function sortTasksByRelevance<T extends PrioritizedTask>(
+  tasks: readonly T[],
+  timezone: string,
+  now = new Date(),
+) {
+  return [...tasks].sort((a, b) => {
+    const aOverdue = a.status === "pending" && isOverdue(a, timezone, now);
+    const bOverdue = b.status === "pending" && isOverdue(b, timezone, now);
+    if (aOverdue !== bOverdue) return aOverdue ? -1 : 1;
+    if (!a.due_date || !b.due_date) {
+      if (a.due_date !== b.due_date) return a.due_date ? -1 : 1;
+      return b.created_at.localeCompare(a.created_at);
+    }
+    const dateOrder = a.due_date.localeCompare(b.due_date);
+    if (dateOrder) return dateOrder;
+    if (a.due_time !== b.due_time) {
+      if (!a.due_time) return 1;
+      if (!b.due_time) return -1;
+      const timeOrder = a.due_time.localeCompare(b.due_time);
+      if (timeOrder) return timeOrder;
+    }
+    return b.created_at.localeCompare(a.created_at);
+  });
 }
 
 export function deadlineLabel(

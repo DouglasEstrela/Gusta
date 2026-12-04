@@ -31,3 +31,8 @@
 - A semana dos filtros representa hoje e os seis dias seguintes no fuso do perfil.
 - Perfis sem fuso válido usam `America/Sao_Paulo`, igual ao padrão da tabela `profiles`.
 - Tarefas com o mesmo dia ordenam horários definidos antes das tarefas sem horário.
+
+## Início
+
+- A semana das tarefas concluídas vai de segunda a domingo no fuso do perfil.
+- A caixa inicial conta apenas tarefas pendentes; perfil sem fuso válido usa `America/Sao_Paulo`.
