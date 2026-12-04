@@ -183,16 +183,15 @@ button {
 .app-header {
   align-items: center;
   background: var(--theme-background);
-  border-bottom: 1px solid var(--theme-border);
   display: grid;
   gap: calc(var(--theme-spacing-base) * 3);
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   padding: calc(var(--theme-spacing-base) * 3)
-    calc(var(--theme-spacing-base) * 5);
+    calc(var(--theme-spacing-base) * 4);
 }
 
 .app-header-spacer {
-  grid-column: 1;
+  grid-column: 3;
 }
 
 .app-brand {
@@ -208,8 +207,9 @@ button {
 }
 
 .user-header {
-  grid-column: 3;
-  justify-self: end;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
   min-width: 0;
 }
 
@@ -219,6 +219,7 @@ button {
 
 .profile-menu-trigger {
   align-items: center;
+  animation: profile-button-enter 240ms ease-out both;
   background: var(--theme-action);
   border: 1px solid var(--theme-border);
   border-radius: 50%;
@@ -425,6 +426,17 @@ button {
   from {
     opacity: 0;
     translate: 0 0.35rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes profile-button-enter {
+  from {
+    opacity: 0;
+    translate: -0.35rem 0;
   }
   to {
     opacity: 1;
@@ -1936,7 +1948,7 @@ a:focus-visible {
 
 @media (max-width: 480px) {
   .app-header {
-    padding-inline: calc(var(--theme-spacing-base) * 3);
+    padding-inline: calc(var(--theme-spacing-base) * 4);
   }
 
   .app-header-spacer {
@@ -1948,12 +1960,14 @@ a:focus-visible {
   }
 
   .app-brand {
-    grid-column: 1;
-    justify-self: start;
+    grid-column: 2;
+    justify-self: center;
   }
 
   .user-header {
-    grid-column: 2;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
   }
 
   .bottom-navigation-panel {
@@ -2294,6 +2308,10 @@ a:focus-visible {
 
   .bottom-navigation-panel,
   .profile-menu-panel {
+    animation: none;
+  }
+
+  .profile-menu-trigger {
     animation: none;
   }
 }
