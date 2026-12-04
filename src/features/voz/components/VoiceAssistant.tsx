@@ -104,9 +104,38 @@ export function VoiceAssistant() {
   }
   return (
     <>
-      <button ref={trigger} type="button" aria-haspopup="dialog" onClick={open}>
-        Assistente de voz <span className="voice-shortcut">(V)</span>
-      </button>
+      <div className="voice-assistant-launcher">
+        <button
+          ref={trigger}
+          type="button"
+          className="voice-assistant-trigger"
+          aria-label="Abrir assistente de voz"
+          aria-haspopup="dialog"
+          onClick={open}
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M10 3v2.341" />
+            <path d="M12 17v4" />
+            <path d="M14 5v.341" />
+            <path d="M18 5v13" />
+            <path d="M2 10v3" />
+            <path d="M22 10v3" />
+            <path d="M6 6v11" />
+            <path d="M9 21h6" />
+            <rect width="4" height="8" x="10" y="9" rx="2" />
+          </svg>
+        </button>
+        <span className="voice-assistant-label">Assistente de voz</span>
+      </div>
       <dialog
         ref={dialog}
         className="voice-dialog"

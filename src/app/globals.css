@@ -46,6 +46,50 @@ button {
   padding: calc(var(--theme-spacing-base) * 6);
 }
 
+.voice-assistant-launcher {
+  align-items: center;
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 1.5);
+  justify-items: center;
+  position: fixed;
+  right: calc(var(--theme-spacing-base) * 5);
+  bottom: calc(var(--theme-spacing-base) * 5);
+  z-index: 9;
+}
+
+.voice-assistant-trigger {
+  align-items: center;
+  background: var(--theme-action);
+  border: 1px solid var(--theme-action);
+  border-radius: 50%;
+  color: var(--theme-surface);
+  display: grid;
+  height: 3.5rem;
+  justify-items: center;
+  padding: 0;
+  width: 3.5rem;
+}
+
+.voice-assistant-trigger:hover {
+  background: var(--theme-action-hover);
+}
+
+.voice-assistant-trigger svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.voice-assistant-label {
+  background: var(--theme-action);
+  border-radius: var(--theme-radius-base);
+  color: var(--theme-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: calc(var(--theme-spacing-base) * 1.5)
+    calc(var(--theme-spacing-base) * 2);
+  white-space: nowrap;
+}
+
 .voice-dialog::backdrop {
   background: color-mix(in srgb, var(--theme-text) 55%, transparent);
 }

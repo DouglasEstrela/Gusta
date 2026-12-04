@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { UserHeader } from "@/app/(app)/user-header";
 import { NavigationMenu } from "@/app/(app)/navigation-menu";
 import { RewardHeaderSummary } from "@/app/(app)/reward-header-summary";
+import { VoiceAssistant } from "@/features/voz/components/VoiceAssistant";
 
 export const metadata: Metadata = {
   title: { default: "GUSTA", template: "%s · GUSTA" },
@@ -34,6 +35,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         </header>
         <main id="conteudo">{children}</main>
       </div>
+      <VoiceAssistant />
     </div>
   );
 }

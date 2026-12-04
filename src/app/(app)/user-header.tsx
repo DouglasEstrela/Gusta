@@ -6,7 +6,6 @@ import {
   type EquippedIdentity,
 } from "@/features/loja/queries";
 import { Identity } from "@/features/loja/components/identity";
-import { VoiceAssistant } from "@/features/voz/components/VoiceAssistant";
 
 export async function UserHeader() {
   const user = await getCurrentUser();
@@ -25,7 +24,6 @@ export async function UserHeader() {
   return (
     <div className="user-header">
       <Identity displayName={user.displayName} equipped={equipped} />
-      <VoiceAssistant />
       <form action={signOut}>
         <button type="submit">Sair</button>
       </form>
