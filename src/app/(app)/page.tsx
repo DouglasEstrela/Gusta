@@ -7,6 +7,7 @@ import { HomeIndicators } from "@/features/inicio/components/home-indicators";
 import { HomeMatrix } from "@/features/inicio/components/home-matrix";
 import { HomeToday } from "@/features/inicio/components/home-today";
 import { HomeErrorBoundary } from "@/features/inicio/components/home-error-boundary";
+import { HomeUpcomingEvents } from "@/features/agenda/components/home-upcoming-events";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -37,6 +38,11 @@ export default function HomePage() {
       <Suspense fallback={<p>Carregando...</p>}>
         <HomeErrorBoundary>
           <HomeInbox data={data} />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeUpcomingEvents />
         </HomeErrorBoundary>
       </Suspense>
     </div>
