@@ -181,13 +181,19 @@ button {
 }
 
 .app-header {
-  align-items: center;
   background: var(--theme-background);
+  padding: calc(var(--theme-spacing-base) * 3)
+    calc(var(--theme-spacing-base) * 4);
+}
+
+.app-header-inner {
+  align-items: center;
   display: grid;
   gap: calc(var(--theme-spacing-base) * 3);
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  padding: calc(var(--theme-spacing-base) * 3)
-    calc(var(--theme-spacing-base) * 4);
+  margin-inline: auto;
+  max-width: 96rem;
+  min-width: 0;
 }
 
 .app-header-spacer {
@@ -1949,10 +1955,6 @@ a:focus-visible {
 @media (max-width: 480px) {
   .app-header {
     padding-inline: calc(var(--theme-spacing-base) * 4);
-  }
-
-  .app-header-spacer {
-    display: none;
   }
 
   .app-brand {

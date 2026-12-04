@@ -19,19 +19,21 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </a>
       <div className="app-content">
         <header className="app-header">
-          <span aria-hidden="true" className="app-header-spacer" />
-          <Link aria-label="GUSTA — Início" className="app-brand" href="/">
-            <Image
-              alt="GUSTA"
-              height={48}
-              priority
-              src="/gusta-logo.svg"
-              width={206}
-            />
-          </Link>
-          <Suspense fallback={<div aria-busy="true" />}>
-            <UserHeader />
-          </Suspense>
+          <div className="app-header-inner">
+            <span aria-hidden="true" className="app-header-spacer" />
+            <Link aria-label="GUSTA — Início" className="app-brand" href="/">
+              <Image
+                alt="GUSTA"
+                height={48}
+                priority
+                src="/gusta-logo.svg"
+                width={206}
+              />
+            </Link>
+            <Suspense fallback={<div aria-busy="true" />}>
+              <UserHeader />
+            </Suspense>
+          </div>
         </header>
         <main id="conteudo">
           <div className="page-content">{children}</div>
