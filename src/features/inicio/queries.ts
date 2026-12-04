@@ -69,7 +69,7 @@ export async function getHomeData(): Promise<HomeData> {
       timezone = profileResult.data.timezone;
     }
   } catch {
-    // Mantém o fuso padrão quando o perfil não contém um fuso válido.
+    // Usa o fuso padrão quando o fuso salvo no perfil não for válido.
   }
 
   const now = new Date();
