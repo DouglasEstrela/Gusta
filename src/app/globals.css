@@ -228,6 +228,10 @@ button {
   padding: calc(var(--theme-spacing-base) * 4);
 }
 
+#conteudo:has(.home-page) {
+  background: var(--theme-home-background);
+}
+
 .matrix-grid {
   display: grid;
   gap: calc(var(--theme-spacing-base) * 4);
