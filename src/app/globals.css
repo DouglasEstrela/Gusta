@@ -213,7 +213,7 @@ button {
 
 .user-header {
   min-width: 0;
-  translate: 0 1.5px;
+  translate: -3px 1.5px;
 }
 
 .reward-header-summary {
@@ -223,12 +223,12 @@ button {
   color: var(--theme-surface-text);
   font-size: calc(0.875rem + 3px);
   margin-block: 0;
-  margin-inline-start: calc(var(--theme-spacing-base) * 3 - 3px);
+  margin-inline-start: calc(var(--theme-spacing-base) * 3);
   max-width: calc(50% - var(--theme-spacing-base) * 2);
   padding: calc(var(--theme-spacing-base) * 2)
     calc(var(--theme-spacing-base) * 3);
   position: relative;
-  translate: 0 1.5px;
+  translate: 3px 1.5px;
   z-index: 1;
 }
 
@@ -265,7 +265,7 @@ button {
 }
 
 .user-header {
-  margin-right: calc(var(--theme-spacing-base) * 3 + 3px);
+  margin-right: calc(var(--theme-spacing-base) * 3);
 }
 
 .profile-menu-panel {
@@ -1973,7 +1973,7 @@ a:focus-visible {
   }
 
   .reward-header-summary {
-    margin-inline-start: calc(var(--theme-spacing-base) - 3px);
+    margin-inline-start: var(--theme-spacing-base);
     padding: calc(var(--theme-spacing-base) * 1.5)
       calc(var(--theme-spacing-base) * 2);
   }
@@ -1983,7 +1983,7 @@ a:focus-visible {
   }
 
   .user-header {
-    margin-right: calc(var(--theme-spacing-base) + 3px);
+    margin-right: var(--theme-spacing-base);
   }
 
   .bottom-navigation-panel {
