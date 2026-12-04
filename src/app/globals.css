@@ -1770,7 +1770,7 @@ a:focus-visible {
 }
 
 .sign-in-card {
-  background: var(--theme-auth-surface);
+  background: var(--theme-auth-card);
   border: 1px solid var(--theme-auth-border);
   border-radius: calc(var(--theme-radius-base) * 2.5);
   box-shadow: 0 0.5rem 1.5rem
