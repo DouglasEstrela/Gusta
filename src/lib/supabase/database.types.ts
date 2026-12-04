@@ -274,6 +274,79 @@ export type Database = {
         };
         Relationships: [];
       };
+      reward_events: {
+        Row: {
+          cap_group: string;
+          coins: number;
+          created_at: string;
+          description: string;
+          id: string;
+          rule_key: string;
+          source_key: string;
+          user_id: string;
+          xp: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cap_group: string;
+          coins: number;
+          created_at?: string;
+          description: string;
+          id?: string;
+          rule_key: string;
+          source_key: string;
+          user_id: string;
+          xp: number;
+        };
+        Update: {
+          cap_group?: string;
+          coins?: number;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          rule_key?: string;
+          source_key?: string;
+          user_id?: string;
+          xp?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reward_events_rule_key_fkey";
+            columns: ["rule_key"];
+            isOneToOne: false;
+            referencedRelation: "reward_rules";
+            referencedColumns: ["rule_key"];
+          },
+        ];
+      };
+      reward_rules: {
+        Row: {
+          cap_group: string;
+          coins: number;
+          description: string;
+          group_daily_xp_cap: number;
+          rule_key: string;
+          xp: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cap_group: string;
+          coins: number;
+          description: string;
+          group_daily_xp_cap: number;
+          rule_key: string;
+          xp: number;
+        };
+        Update: {
+          cap_group?: string;
+          coins?: number;
+          description?: string;
+          group_daily_xp_cap?: number;
+          rule_key?: string;
+          xp?: number;
+        };
+        Relationships: [];
+      };
       selfcare_logs: {
         Row: {
           amount: number | null;
@@ -354,12 +427,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_rewards: {
+        Row: {
+          coins: number;
+          total_xp: number;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          coins?: number;
+          total_xp?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          coins?: number;
+          total_xp?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      award_reward: {
+        Args: {
+          p_description: string;
+          p_rule: string;
+          p_source_key: string;
+          p_user: string;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       task_quadrant: "fazer_agora" | "planejar" | "delegar" | "eliminar";
