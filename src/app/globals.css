@@ -1939,6 +1939,19 @@ a:focus-visible {
   width: 100%;
 }
 
+.sign-in-card form input:autofill,
+.sign-in-card form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px
+    color-mix(
+      in srgb,
+      var(--theme-auth-background) 45%,
+      var(--theme-auth-surface)
+    )
+    inset;
+  -webkit-text-fill-color: var(--theme-auth-text);
+  caret-color: var(--theme-auth-text);
+}
+
 .sign-in-card form > div:has(> label) > div:has(> button) input {
   padding-right: 5.75rem;
 }
