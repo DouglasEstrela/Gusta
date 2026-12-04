@@ -15,11 +15,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         Pular para o conteúdo
       </a>
       <aside aria-label="Navegação do aplicativo" className="app-sidebar">
-        <NavigationMenu />
+        <Suspense fallback={<div aria-busy="true" />}>
+          <NavigationMenu />
+        </Suspense>
       </aside>
       <div className="app-content">
         <header className="app-header">
-          <NavigationMenu />
+          <Suspense fallback={<div aria-busy="true" />}>
+            <NavigationMenu />
+          </Suspense>
           <Suspense fallback={<div aria-busy="true" />}>
             <UserHeader />
           </Suspense>
