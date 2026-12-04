@@ -1,2 +1,18 @@
 ﻿@import "tailwindcss";
 @import "../styles/theme.css";
+
+body {
+  background: var(--theme-background);
+  color: var(--theme-text);
+  font-family: var(--theme-font-base);
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  color: var(--theme-action);
+}
