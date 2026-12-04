@@ -1,17 +1,42 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+## Produto e stack
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+GUSTA ajuda estudantes a organizar a rotina acadêmica e pessoal e acompanhar atividades e progresso. A stack é Next.js (App Router), TypeScript, Tailwind CSS v4 e Supabase.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Prioridade e código
 
-<!-- END:nextjs-agent-rules -->
+- Priorize funcionalidades e estrutura. Mantenha o visual mínimo e funcional.
+- Use TypeScript estrito. Prefira Server Components; use Client Components apenas quando houver interação no navegador.
+- Valide dados no servidor com Zod. Antes de instalar bibliotecas, siga `docs/03-bibliotecas.md`.
+- Não use valores visuais soltos. Cores, fonte, raio e espaçamento vêm de `src/styles/theme.css`.
+- Mantenha módulos de negócio em `src/features/<modulo>/`; `src/components/` contém apenas componentes compartilhados.
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+## Dados e Supabase
 
-## Next.js upgrade reminders
+- Use somente o projeto Supabase do GUSTA: `gqhdqiltdowcnmfnsaiz`.
+- Toda tabela com dados de usuário deve ter `user_id`, `created_at` e `updated_at`, RLS habilitada e policies de usuário baseadas em `(select auth.uid()) = user_id`.
+- Crie migrations como arquivos em `supabase/migrations/`; depois aplique-as pelo MCP com o mesmo nome.
+- Nunca execute `DROP`, `TRUNCATE` ou `DELETE` contra dados existentes.
+- Nunca crie usuários ou insira dados falsos no banco real.
+- Nunca exponha uma chave `service_role` no navegador.
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+## Git
 
-<!-- END:nextjs-agent-upgrade -->
+- Use uma branch por feature (`feat/<nome>`). Use Conventional Commits em inglês, em minúsculas e no imperativo.
+- Integre branches na `main` com `git merge --no-ff` e crie uma tag para cada feature concluída.
+- Nunca use comandos destrutivos para descartar ou remover alterações.
+
+## Autonomia e decisões
+
+Não faça perguntas durante uma feature autorizada. Se faltar uma regra, escolha a opção conservadora, preserve dados e alterações e registre a decisão em `docs/02-decisoes.md`.
+
+## Bibliotecas
+
+Antes de instalar uma biblioteca, leia a documentação oficial atual, compare alternativas por compatibilidade, manutenção, acessibilidade, bundle e licença, e registre a escolha em `docs/03-bibliotecas.md`.
+
+## Rodar e verificar
+
+- `npm run dev` inicia o ambiente local.
+- `npm run lint`, `npm run typecheck`, `npm run format:check` e `npm run test:run` verificam o código.
+- `npm run build` gera a versão de produção.

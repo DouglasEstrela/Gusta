@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GUSTA
 
-## Getting Started
+Aplicação web para estudantes organizarem a rotina acadêmica e pessoal, acompanharem atividades e visualizarem seu progresso.
 
-First, run the development server:
+## Stack
 
-```bash
+- Next.js 16 com App Router
+- TypeScript
+- Tailwind CSS v4
+- Supabase (`@supabase/ssr` e `@supabase/supabase-js`)
+- ESLint, Prettier, Vitest, Husky, lint-staged e commitlint
+
+## Requisitos
+
+Node.js 22.12 ou superior e npm. O Vitest atual requer Node 22.12 ou superior.
+
+## Como rodar
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3000>. Configure `.env.local` com `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Consulte `.env.example` para os nomes das variáveis. Nunca use a chave `service_role` no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando                | Ação                                  |
+| ---------------------- | ------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento. |
+| `npm run build`        | Gera a versão de produção.            |
+| `npm run start`        | Inicia a versão de produção.          |
+| `npm run lint`         | Executa ESLint.                       |
+| `npm run typecheck`    | Executa `tsc --noEmit`.               |
+| `npm run format`       | Formata os arquivos com Prettier.     |
+| `npm run format:check` | Confere a formatação.                 |
+| `npm test`             | Inicia Vitest em modo watch.          |
+| `npm run test:run`     | Executa Vitest uma vez.               |
 
-## Learn More
+## Git
 
-To learn more about Next.js, take a look at the following resources:
+Crie uma branch por feature (`feat/<nome>`) e use mensagens Conventional Commits em inglês, minúsculas e no imperativo, por exemplo `feat: add task inbox` ou `fix: preserve task date`. Os hooks validam a mensagem e executam ESLint/Prettier nos arquivos staged. Integre branches na `main` com `git merge --no-ff` e marque cada feature concluída com uma tag.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentação do projeto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Visão do produto](docs/01-visao-do-produto.md)
+- [Decisões](docs/02-decisoes.md)
+- [Bibliotecas](docs/03-bibliotecas.md)
+- [Regras para agentes](AGENTS.md)
