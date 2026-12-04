@@ -217,11 +217,14 @@ button {
 }
 
 .reward-header-summary {
+  align-items: center;
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
   border-radius: var(--theme-radius-base);
   color: var(--theme-surface-text);
+  display: flex;
   font-size: calc(0.875rem + 3px);
+  height: 2.75rem;
   margin-block: 0;
   margin-inline-start: calc(var(--theme-spacing-base) * 3);
   max-width: calc(50% - var(--theme-spacing-base) * 2);
