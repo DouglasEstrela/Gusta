@@ -188,23 +188,26 @@ button {
 
 .app-header-inner {
   align-items: center;
-  display: grid;
-  gap: calc(var(--theme-spacing-base) * 3);
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
+  justify-content: flex-end;
   margin-inline: auto;
   max-width: 96rem;
+  min-height: 3rem;
   min-width: 0;
+  position: relative;
 }
 
 .app-header-spacer {
-  grid-column: 1;
+  display: none;
 }
 
 .app-brand {
   display: block;
-  grid-column: 2;
-  justify-self: center;
   line-height: 0;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
 }
 
 .app-brand img {
@@ -213,9 +216,6 @@ button {
 }
 
 .user-header {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
   min-width: 0;
 }
 
@@ -1955,17 +1955,6 @@ a:focus-visible {
 @media (max-width: 480px) {
   .app-header {
     padding-inline: calc(var(--theme-spacing-base) * 4);
-  }
-
-  .app-brand {
-    grid-column: 2;
-    justify-self: center;
-  }
-
-  .user-header {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
   }
 
   .bottom-navigation-panel {
