@@ -14,6 +14,61 @@ export type Database = {
   };
   public: {
     Tables: {
+      events: {
+        Row: {
+          all_day: boolean;
+          category: string;
+          created_at: string;
+          description: string | null;
+          ends_at: string;
+          id: string;
+          location: string | null;
+          recurrence: string;
+          recurrence_until: string | null;
+          recurrence_weekdays: number[] | null;
+          starts_at: string;
+          timezone: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          all_day?: boolean;
+          category?: string;
+          created_at?: string;
+          description?: string | null;
+          ends_at: string;
+          id?: string;
+          location?: string | null;
+          recurrence?: string;
+          recurrence_until?: string | null;
+          recurrence_weekdays?: number[] | null;
+          starts_at: string;
+          timezone: string;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          all_day?: boolean;
+          category?: string;
+          created_at?: string;
+          description?: string | null;
+          ends_at?: string;
+          id?: string;
+          location?: string | null;
+          recurrence?: string;
+          recurrence_until?: string | null;
+          recurrence_weekdays?: number[] | null;
+          starts_at?: string;
+          timezone?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
