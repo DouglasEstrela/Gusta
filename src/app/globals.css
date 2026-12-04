@@ -330,6 +330,109 @@ button {
   gap: calc(var(--theme-spacing-base) * 4);
 }
 
+.habits-page,
+.selfcare-page {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  min-width: 0;
+}
+
+.habit-day-label {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--theme-spacing-base);
+}
+
+.habit-day-label input {
+  min-height: 1rem;
+  min-width: 1rem;
+}
+
+.habit-row {
+  align-items: center;
+}
+
+.selfcare-grid {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.selfcare-kind {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 3);
+  min-width: 0;
+}
+
+.selfcare-kind > h2,
+.selfcare-kind > p {
+  margin: 0;
+}
+
+.selfcare-form {
+  max-width: none;
+}
+
+.selfcare-form input,
+.selfcare-form textarea {
+  background: var(--theme-background);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: calc(var(--theme-spacing-base) * 2);
+}
+
+.selfcare-quality {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 2);
+  min-width: 0;
+}
+
+.selfcare-quality legend {
+  font-weight: 700;
+}
+
+.selfcare-quality label {
+  align-items: center;
+  display: flex;
+  gap: var(--theme-spacing-base);
+}
+
+.selfcare-history {
+  min-width: 0;
+}
+
+.selfcare-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.selfcare-table-scroll table {
+  border-collapse: collapse;
+  min-width: 36rem;
+  text-align: left;
+}
+
+.selfcare-table-scroll th,
+.selfcare-table-scroll td {
+  border-bottom: 1px solid var(--theme-border);
+  padding: calc(var(--theme-spacing-base) * 2);
+}
+
+.selfcare-table-scroll caption {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .selfcare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .agenda-page {
   display: grid;
   gap: calc(var(--theme-spacing-base) * 4);
