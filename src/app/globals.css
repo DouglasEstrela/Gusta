@@ -1797,40 +1797,6 @@ a:focus-visible {
   z-index: 1;
 }
 
-.auth-water-wave {
-  animation: auth-water-reveal 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  background: linear-gradient(
-    115deg,
-    color-mix(
-      in srgb,
-      var(--theme-auth-primary) 14%,
-      var(--theme-auth-surface)
-    ),
-    color-mix(in srgb, var(--theme-auth-submit) 13%, var(--theme-auth-surface))
-  );
-  clip-path: circle(0 at var(--wave-x) var(--wave-y));
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 2;
-}
-
-@keyframes auth-water-reveal {
-  0% {
-    clip-path: circle(0 at var(--wave-x) var(--wave-y));
-    opacity: 0.85;
-  }
-
-  60% {
-    opacity: 0.55;
-  }
-
-  100% {
-    clip-path: circle(150vmax at var(--wave-x) var(--wave-y));
-    opacity: 0;
-  }
-}
-
 .auth-tabs {
   background: var(--theme-auth-tab);
   border: 1px solid
@@ -1870,9 +1836,22 @@ a:focus-visible {
 }
 
 .sign-in-panel {
+  animation: auth-panel-enter 220ms ease-out both;
   display: grid;
   gap: calc(var(--theme-spacing-base) * 4);
   min-width: 0;
+}
+
+@keyframes auth-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .sign-in-description {
@@ -1906,10 +1885,8 @@ a:focus-visible {
 }
 
 .sign-in-card form > div:has(> label) > div {
-  align-items: center;
-  display: flex;
-  gap: calc(var(--theme-spacing-base) * 2);
   min-width: 0;
+  position: relative;
 }
 
 .sign-in-card form input {
@@ -1921,11 +1898,14 @@ a:focus-visible {
   border: 1px solid var(--theme-auth-border);
   border-radius: calc(var(--theme-radius-base) * 1.5);
   color: var(--theme-auth-text);
-  flex: 1 1 auto;
   min-height: 3.1rem;
   min-width: 0;
   padding: 0 calc(var(--theme-spacing-base) * 3);
   width: 100%;
+}
+
+.sign-in-card form > div:has(> label) > div:has(> button) input {
+  padding-right: 5.75rem;
 }
 
 .sign-in-card form input::placeholder {
@@ -1952,10 +1932,16 @@ a:focus-visible {
 .sign-in-card form > div:has(> label) button {
   background: transparent;
   border: 0;
+  border-radius: calc(var(--theme-radius-base) * 1.25);
   color: var(--theme-auth-muted);
-  flex: 0 0 auto;
-  font-size: 0.8rem;
+  min-height: 2.25rem;
   padding-inline: calc(var(--theme-spacing-base) * 2);
+  position: absolute;
+  right: calc(var(--theme-spacing-base) * 1.5);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  z-index: 1;
 }
 
 .sign-in-card form [aria-live] {
@@ -1971,7 +1957,8 @@ a:focus-visible {
 .auth-forgot-link {
   color: var(--theme-auth-primary);
   font-size: 0.9rem;
-  justify-self: end;
+  justify-self: center;
+  text-align: center;
   text-underline-offset: 0.2em;
 }
 
@@ -1998,7 +1985,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-water-wave {
-    animation-duration: 1ms;
+  .sign-in-panel {
+    animation: none;
   }
 }

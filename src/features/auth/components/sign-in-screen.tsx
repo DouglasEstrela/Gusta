@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import { useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { AuthForm, type AuthAction, type AuthField } from "./auth-form";
 
 type AuthMode = "sign-in" | "sign-up";
@@ -71,34 +71,42 @@ export function SignInScreen({
   error,
 }: Props) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
-  const [waveId, setWaveId] = useState(0);
-  const [waveOrigin, setWaveOrigin] = useState({ x: "50%", y: "10%" });
   const cardRef = useRef<HTMLElement>(null);
-  const waveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cardHeightAnimation = useRef<Animation | null>(null);
 
-  useEffect(
-    () => () => {
-      if (waveTimer.current) clearTimeout(waveTimer.current);
-    },
-    [],
-  );
-
-  function changeMode(nextMode: AuthMode, source?: HTMLElement) {
+  function changeMode(nextMode: AuthMode) {
     if (nextMode === mode) return;
 
-    const card = cardRef.current?.getBoundingClientRect();
-    const tab = source?.getBoundingClientRect();
-    if (card && tab) {
-      setWaveOrigin({
-        x: `${((tab.left + tab.width / 2 - card.left) / card.width) * 100}%`,
-        y: `${((tab.top + tab.height / 2 - card.top) / card.height) * 100}%`,
-      });
+    const card = cardRef.current;
+    const startHeight = card?.getBoundingClientRect().height;
+    cardHeightAnimation.current?.cancel();
+    cardHeightAnimation.current = null;
+    if (card && startHeight !== undefined)
+      card.style.height = `${startHeight}px`;
+    setMode(nextMode);
+
+    if (!card || startHeight === undefined) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      card.style.height = "";
+      return;
     }
 
-    setMode(nextMode);
-    setWaveId((current) => current + 1);
-    if (waveTimer.current) clearTimeout(waveTimer.current);
-    waveTimer.current = setTimeout(() => setWaveId(0), 850);
+    requestAnimationFrame(() => {
+      card.style.height = "";
+      const endHeight = card.getBoundingClientRect().height;
+      if (Math.abs(endHeight - startHeight) < 1) return;
+
+      card.style.height = `${startHeight}px`;
+      const animation = card.animate(
+        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+        { duration: 300, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" },
+      );
+      cardHeightAnimation.current = animation;
+      animation.onfinish = () => {
+        card.style.height = "";
+        cardHeightAnimation.current = null;
+      };
+    });
   }
 
   function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -113,15 +121,11 @@ export function SignInScreen({
 
     if (nextMode) {
       event.preventDefault();
-      changeMode(nextMode, event.currentTarget);
+      changeMode(nextMode);
       document.getElementById(`auth-tab-${nextMode}`)?.focus();
     }
   }
 
-  const waveStyle = {
-    "--wave-x": waveOrigin.x,
-    "--wave-y": waveOrigin.y,
-  } as CSSProperties;
   const signingUp = mode === "sign-up";
 
   return (
@@ -131,14 +135,6 @@ export function SignInScreen({
         className="sign-in-card"
         ref={cardRef}
       >
-        {waveId ? (
-          <span
-            aria-hidden="true"
-            className="auth-water-wave"
-            key={waveId}
-            style={waveStyle}
-          />
-        ) : null}
         <div className="sign-in-content">
           <div aria-label="Acesso à conta" className="auth-tabs" role="tablist">
             <button
@@ -146,7 +142,7 @@ export function SignInScreen({
               aria-selected={!signingUp}
               className={!signingUp ? "is-active" : undefined}
               id="auth-tab-sign-in"
-              onClick={(event) => changeMode("sign-in", event.currentTarget)}
+              onClick={() => changeMode("sign-in")}
               onKeyDown={onTabKeyDown}
               role="tab"
               tabIndex={!signingUp ? 0 : -1}
@@ -159,7 +155,7 @@ export function SignInScreen({
               aria-selected={signingUp}
               className={signingUp ? "is-active" : undefined}
               id="auth-tab-sign-up"
-              onClick={(event) => changeMode("sign-up", event.currentTarget)}
+              onClick={() => changeMode("sign-up")}
               onKeyDown={onTabKeyDown}
               role="tab"
               tabIndex={signingUp ? 0 : -1}
@@ -175,6 +171,7 @@ export function SignInScreen({
             }
             className="sign-in-panel"
             id="auth-form-panel"
+            key={mode}
             role="tabpanel"
           >
             <h1 id="sign-in-title">
