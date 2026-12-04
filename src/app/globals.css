@@ -1795,7 +1795,7 @@ a:focus-visible {
 
 .sign-in-footer {
   align-self: end;
-  color: var(--theme-auth-muted);
+  color: var(--theme-auth-surface);
   font-size: 0.85rem;
   grid-row: 3;
   line-height: 1.5;
