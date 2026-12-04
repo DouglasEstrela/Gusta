@@ -10,3 +10,10 @@
 | 2026-12-04 | Preencher `.env.local` com a URL e a chave publishable obtidas do MCP, e mantê-lo ignorado pelo Git.   | A aplicação deve apontar para o projeto GUSTA, sem gravar a chave `service_role` ou publicar variáveis locais.                                                                                                                             |
 | 2026-12-04 | Não criar tabelas, autenticação, dados ou telas nesta etapa.                                           | O escopo é somente a fundação e a preparação dos clientes Supabase.                                                                                                                                                                        |
 | 2026-12-04 | Desativar os blocos automáticos de instruções e lembretes de upgrade do Next.js.                       | Manter `AGENTS.md` como fonte única das regras do projeto, escrita em português e mantida pelo repositório.                                                                                                                                |
+
+## Banco base e login
+
+- Tabela criada: `public.profiles`, ligada a `auth.users`, com RLS e acesso por proprietário.
+- Proxy: `src/proxy.ts`, ao lado de `src/app`, conforme a convenção do Next.js 16.5.0; a lógica de sessão fica em `src/lib/supabase/proxy.ts`.
+- Decisao: migration adicional restringe execucao de `handle_new_user()` e da preexistente `rls_auto_enable()` apos alertas; leituras de sessao ficam em `Suspense` por `cacheComponents`.
+- Cadastro e recuperação sempre retornam mensagens genéricas para não revelar se o e-mail existe; nenhum usuário ou dado de teste foi criado.

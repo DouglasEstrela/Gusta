@@ -24,6 +24,7 @@ Bibliotecas diretas instaladas para a fundação. Versões conferidas no ambient
 | `@commitlint/config-conventional` | 21.3.0  | Regras Conventional Commits do commitlint.                                      |
 | `@supabase/ssr`                   | 0.12.7  | Clientes Supabase com sessão baseada em cookies no App Router.                  |
 | `@supabase/supabase-js`           | 2.120.0 | Cliente JavaScript oficial do Supabase.                                         |
+| `zod`                             | 4.6.7   | Schemas tipados para validar formulários no servidor e normalizar entradas.     |
 
 ## Avaliação das escolhas
 
@@ -41,3 +42,9 @@ Bibliotecas diretas instaladas para a fundação. Versões conferidas no ambient
 - [Husky: início](https://github.com/typicode/husky/blob/main/docs/get-started.md)
 - [lint-staged](https://github.com/lint-staged/lint-staged)
 - [commitlint: configuração](https://commitlint.js.org/guides/getting-started)
+
+## Zod
+
+- Instalado `zod@4.6.7` para validação server-side, mensagens localizadas e inferência TypeScript. Alternativas avaliadas: validação manual e Valibot; a manual duplica regras sem tipos derivados e Valibot oferece tree shaking mais granular, mas a API escolhida atende ao padrão solicitado e não entra no bundle do navegador.
+- Zod e Valibot têm licença MIT. Como são validadores sem UI, não afetam acessibilidade; os erros são ligados aos campos e anunciados pela interface.
+- Documentação: [Zod API](https://zod.dev/api), [licença Zod](https://github.com/colinhacks/zod/blob/main/LICENSE), [Valibot instalação e tree shaking](https://valibot.dev/guides/installation/), [licença Valibot](https://github.com/open-circle/valibot/blob/main/LICENSE.md).
