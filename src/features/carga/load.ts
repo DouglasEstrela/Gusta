@@ -17,7 +17,12 @@ export function eventContributionForDay(
   const end = Math.min(Date.parse(event.ends_at), Date.parse(dayEnd));
   if (end < start || (end === start && !event.all_day)) return null;
   if (event.all_day) return { allDay: true, minutes: 0 };
-  return { minutes: Math.max(0, (end - start) / 60_000) };
+  return {
+    minutes: Math.max(
+      0,
+      (end - start) / workloadConfig.commitment.millisecondsPerMinute,
+    ),
+  };
 }
 export type DayWorkloadInput = {
   events: WorkloadEvent[];
@@ -28,7 +33,6 @@ export type DayWorkloadInput = {
 };
 export type WorkloadItem = {
   key: "commitments" | "tasks" | "overdue" | "habits";
-  title: string;
   quantity: number;
   points: number;
   minutes?: number;
@@ -80,7 +84,6 @@ export function computeDayLoad(
   if (eventPoints > 0) {
     items.push({
       key: "commitments",
-      title: "compromissos",
       quantity: input.events.length,
       points: eventPoints,
       ...(eventMinutes > 0 ? { minutes: eventMinutes } : {}),
@@ -89,28 +92,27 @@ export function computeDayLoad(
   if (taskPoints > 0)
     items.push({
       key: "tasks",
-      title: "tarefas",
       quantity: tasks.size,
       points: taskPoints,
     });
   if (overduePoints > 0)
     items.push({
       key: "overdue",
-      title: "tarefas atrasadas",
       quantity: Math.min(overdueCount, config.overdue.maxPoints),
       points: overduePoints,
     });
   if (habitPoints > 0)
     items.push({
       key: "habits",
-      title: "hábitos",
       quantity: input.activeHabits,
       points: habitPoints,
     });
 
   const points =
-    Math.round((eventPoints + taskPoints + overduePoints + habitPoints) * 100) /
-    100;
+    Math.round(
+      (eventPoints + taskPoints + overduePoints + habitPoints) *
+        config.decimalPrecisionFactor,
+    ) / config.decimalPrecisionFactor;
   const level = levelForPoints(points);
   return {
     points,

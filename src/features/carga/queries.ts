@@ -15,7 +15,6 @@ import {
   type WorkloadTask,
 } from "./load";
 
-type Event = Tables<"events">;
 type Task = Pick<
   Tables<"tasks">,
   "id" | "quadrant" | "due_date" | "completed_at"

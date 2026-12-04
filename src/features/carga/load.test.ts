@@ -30,6 +30,24 @@ describe("computeDayLoad", () => {
     expect(computeDayLoad({ ...empty, activeHabits: 2 }).points).toBe(1);
   });
 
+  it("usa os pesos de cada quadrante e da caixa de entrada", () => {
+    const quadrants = [
+      ["fazer_agora", 3],
+      ["planejar", 2],
+      ["delegar", 1],
+      ["eliminar", 1],
+      [null, 2],
+    ] as const;
+    for (const [quadrant, expected] of quadrants) {
+      expect(
+        computeDayLoad({
+          ...empty,
+          tasks: [{ id: String(quadrant), quadrant }],
+        }).points,
+      ).toBe(expected);
+    }
+  });
+
   it("limita cada compromisso a oito horas por dia", () => {
     expect(
       computeDayLoad({ ...empty, events: [{ minutes: 600 }] }).points,

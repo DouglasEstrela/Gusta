@@ -4,6 +4,7 @@ export const workloadConfig = {
     pointsPerHour: 2,
     maxHoursPerDay: 8,
     minutesPerHour: 60,
+    millisecondsPerMinute: 60_000,
     allDayPoints: 2,
   },
   taskPoints: {
@@ -15,6 +16,7 @@ export const workloadConfig = {
   },
   overdue: { pointsPerTask: 1, maxPoints: 5 },
   habitPoints: 0.5,
+  decimalPrecisionFactor: 100,
   referenceCapacity: 16,
   levels: {
     low: { maxExclusive: 4, label: "Pouca atividade" },
