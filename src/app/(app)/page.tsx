@@ -13,6 +13,7 @@ import { HomeHabits } from "@/features/habitos/components/home-habits";
 import { HomeSelfcare } from "@/features/autocuidado/components/home-selfcare";
 import { HomeDiary } from "@/features/diario/components/home-diary";
 import { HomeWorkload } from "@/features/carga/components/home-workload";
+import { HomeRewards } from "@/features/recompensas/components/home-rewards";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -73,6 +74,11 @@ export default function HomePage() {
       <Suspense fallback={<p>Carregando...</p>}>
         <HomeErrorBoundary>
           <HomeWorkload />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeRewards />
         </HomeErrorBoundary>
       </Suspense>
     </div>
