@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -80,6 +80,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           completed_at?: string | null;
           created_at?: string;
@@ -123,6 +124,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           completed_at?: string | null;
           created_at?: string;
@@ -149,6 +151,73 @@ export type Database = {
         };
         Relationships: [];
       };
+      habit_checkins: {
+        Row: {
+          created_at: string;
+          day: string;
+          habit_id: string;
+          id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day: string;
+          habit_id: string;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          habit_id?: string;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "habit_checkins_habit_id_fkey";
+            columns: ["habit_id"];
+            isOneToOne: false;
+            referencedRelation: "habits";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      habits: {
+        Row: {
+          created_at: string;
+          id: string;
+          status: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+          weekdays: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          status?: string;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+          weekdays?: number[];
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+          weekdays?: number[];
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -171,6 +240,43 @@ export type Database = {
           id?: string;
           timezone?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      selfcare_logs: {
+        Row: {
+          amount: number | null;
+          created_at: string;
+          day: string;
+          id: string;
+          kind: string;
+          notes: string | null;
+          quality: number | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount?: number | null;
+          created_at?: string;
+          day: string;
+          id?: string;
+          kind: string;
+          notes?: string | null;
+          quality?: number | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          amount?: number | null;
+          created_at?: string;
+          day?: string;
+          id?: string;
+          kind?: string;
+          notes?: string | null;
+          quality?: number | null;
+          updated_at?: string;
+          user_id?: string;
         };
         Relationships: [];
       };
