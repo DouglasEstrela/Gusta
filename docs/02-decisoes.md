@@ -18,6 +18,7 @@
 - Decisao: migration adicional restringe execucao de `handle_new_user()` e da preexistente `rls_auto_enable()` apos alertas; leituras de sessao ficam em `Suspense` por `cacheComponents`.
 - Cadastro e recuperação sempre retornam mensagens genéricas para não revelar se o e-mail existe; nenhum usuário ou dado de teste foi criado.
 - Erros de infraestrutura no cadastro são exibidos genericamente; e-mails já cadastrados mantêm resposta indistinguível.
+- A confirmação por e-mail usa uma etapa explícita para evitar que scanners consumam links de uso único; o template hospedado fica pronto para aplicar no Dashboard.
 
 ## Esqueleto do app
 

@@ -3,6 +3,7 @@ export const PUBLIC_ROUTES = [
   "/cadastro",
   "/esqueci-senha",
   "/auth/confirm",
+  "/auth/confirmar",
 ] as const;
 
 export const AUTHENTICATED_REDIRECT_ROUTES = [

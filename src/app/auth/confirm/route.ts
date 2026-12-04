@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 const allowedTypes = new Set<EmailOtpType>(["signup", "email", "recovery"]);
 
 export async function GET(request: NextRequest) {
+  const code = request.nextUrl.searchParams.get("code");
   const tokenHash = request.nextUrl.searchParams.get("token_hash");
   const rawType = request.nextUrl.searchParams.get("type");
   const destination = safeRedirect(
@@ -13,7 +14,15 @@ export async function GET(request: NextRequest) {
       request.nextUrl.searchParams.get("proximo"),
   );
 
-  if (!tokenHash || !rawType || !allowedTypes.has(rawType as EmailOtpType)) {
+  if (tokenHash && rawType && allowedTypes.has(rawType as EmailOtpType)) {
+    const confirmationPage = new URL("/auth/confirmar", request.url);
+    confirmationPage.searchParams.set("token_hash", tokenHash);
+    confirmationPage.searchParams.set("type", rawType);
+    confirmationPage.searchParams.set("next", destination);
+    return NextResponse.redirect(confirmationPage);
+  }
+
+  if (!code) {
     return NextResponse.redirect(
       new URL("/entrar?erro=link-invalido", request.url),
     );
@@ -21,10 +30,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.verifyOtp({
-      token_hash: tokenHash,
-      type: rawType as EmailOtpType,
-    });
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
       return NextResponse.redirect(
