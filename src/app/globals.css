@@ -52,8 +52,8 @@ button {
   gap: calc(var(--theme-spacing-base) * 1.5);
   justify-items: center;
   position: fixed;
-  right: calc(var(--theme-spacing-base) * 5);
-  bottom: calc(var(--theme-spacing-base) * 5);
+  right: max(calc(var(--theme-spacing-base) * 6), env(safe-area-inset-right));
+  bottom: max(calc(var(--theme-spacing-base) * 6), env(safe-area-inset-bottom));
   z-index: 9;
 }
 
@@ -64,10 +64,10 @@ button {
   border-radius: 50%;
   color: var(--theme-surface);
   display: grid;
-  height: 3.5rem;
+  height: 4rem;
   justify-items: center;
   padding: 0;
-  width: 3.5rem;
+  width: 4rem;
 }
 
 .voice-assistant-trigger:hover {
