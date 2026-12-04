@@ -137,7 +137,156 @@ button {
   padding: calc(var(--theme-spacing-base) * 4);
 }
 
+.matrix-grid {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  grid-template-columns: 1fr;
+}
+
+.matrix-quadrant,
+.task-form,
+.task-filters {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  min-width: 0;
+  padding: calc(var(--theme-spacing-base) * 4);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--theme-border);
+  display: flex;
+  gap: calc(var(--theme-spacing-base) * 3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: calc(var(--theme-spacing-base) * 3) 0;
+}
+
+.task-item-content {
+  min-width: 0;
+  width: 100%;
+}
+.task-title {
+  font-weight: 700;
+  margin: 0;
+}
+.task-title-done {
+  color: var(--theme-text-secondary);
+  text-decoration: line-through;
+}
+.task-deadline,
+.task-item-content > p {
+  margin: var(--theme-spacing-base) 0;
+}
+.task-overdue {
+  color: var(--theme-error);
+}
+.task-check-label,
+.task-move-form,
+.task-item-links,
+.quick-task-form {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 2);
+}
+.task-check-label {
+  flex: 0 0 auto;
+}
+.task-check-label input {
+  min-height: 1rem;
+  min-width: 1rem;
+}
+.task-item-links {
+  margin: calc(var(--theme-spacing-base) * 2) 0;
+}
+.task-move-form label {
+  margin: 0;
+}
+.quick-task-form {
+  align-items: flex-end;
+  margin: calc(var(--theme-spacing-base) * 2) 0;
+}
+.quick-task-form > input {
+  flex: 1 1 12rem;
+}
+.quick-date-label {
+  align-items: flex-start;
+  display: grid;
+  gap: var(--theme-spacing-base);
+}
+.task-form {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  max-width: 40rem;
+}
+.task-filters {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-bottom: calc(var(--theme-spacing-base) * 4);
+}
+.task-form input,
+.task-form textarea,
+.task-form select,
+.task-filters input,
+.task-filters select,
+.quick-task-form input {
+  background: var(--theme-background);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: calc(var(--theme-spacing-base) * 2);
+}
+.task-form label,
+.task-filters label {
+  font-weight: 700;
+}
+.field-error,
+.task-action-message {
+  color: var(--theme-error);
+  margin: 0;
+}
+.visually-hidden {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.button-link {
+  background: var(--theme-action);
+  border-radius: var(--theme-radius-base);
+  color: var(--theme-background);
+  display: inline-block;
+  padding: calc(var(--theme-spacing-base) * 2)
+    calc(var(--theme-spacing-base) * 3);
+  text-decoration: none;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme-action);
+  outline-offset: 2px;
+}
+
 @media (min-width: 768px) {
+  .matrix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .app-shell {
     display: flex;
   }

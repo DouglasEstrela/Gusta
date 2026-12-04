@@ -24,3 +24,10 @@
 
 - A configuração tipada em `src/lib/navigation.ts` é a fonte comum para os menus desktop e mobile.
 - O menu mobile reinicia por rota, o que fecha ao navegar sem sincronização extra de estado.
+
+## Tarefas
+
+- Criar `public.tasks` com enums de quadrante/estado, RLS por proprietário e sem privilégios para `anon`.
+- A semana dos filtros representa hoje e os seis dias seguintes no fuso do perfil.
+- Perfis sem fuso válido usam `America/Sao_Paulo`, igual ao padrão da tabela `profiles`.
+- Tarefas com o mesmo dia ordenam horários definidos antes das tarefas sem horário.
