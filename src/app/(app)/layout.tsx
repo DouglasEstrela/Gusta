@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { UserHeader } from "@/app/(app)/user-header";
 import { NavigationMenu } from "@/app/(app)/navigation-menu";
+import { RewardHeaderSummary } from "@/app/(app)/reward-header-summary";
 
 export const metadata: Metadata = {
   title: { default: "GUSTA", template: "%s · GUSTA" },
@@ -26,6 +27,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </Suspense>
           <Suspense fallback={<div aria-busy="true" />}>
             <UserHeader />
+          </Suspense>
+          <Suspense fallback={<div aria-busy="true" />}>
+            <RewardHeaderSummary />
           </Suspense>
         </header>
         <main id="conteudo">{children}</main>
