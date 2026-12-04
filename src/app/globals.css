@@ -213,7 +213,11 @@ button {
 
 .user-header {
   min-width: 0;
-  translate: -9px 1.5px;
+  position: absolute;
+  right: calc(var(--theme-spacing-base) * 4);
+  top: 50%;
+  translate: 0 calc(-50% + 1.5px);
+  z-index: 1;
 }
 
 .reward-header-summary {
@@ -265,10 +269,6 @@ button {
   justify-items: center;
   padding: 0;
   width: 2.75rem;
-}
-
-.user-header {
-  margin-right: calc(var(--theme-spacing-base) * 3);
 }
 
 .profile-menu-panel {
@@ -1983,10 +1983,6 @@ a:focus-visible {
 
   .reward-header-summary-details {
     display: none;
-  }
-
-  .user-header {
-    margin-right: var(--theme-spacing-base);
   }
 
   .bottom-navigation-panel {

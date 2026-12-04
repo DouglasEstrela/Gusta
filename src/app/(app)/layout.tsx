@@ -33,10 +33,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 width={206}
               />
             </Link>
-            <Suspense fallback={<div aria-busy="true" />}>
-              <UserHeader />
-            </Suspense>
           </div>
+          <Suspense fallback={<div aria-busy="true" />}>
+            <UserHeader />
+          </Suspense>
         </header>
         <main id="conteudo">
           <div className="page-content">{children}</div>
