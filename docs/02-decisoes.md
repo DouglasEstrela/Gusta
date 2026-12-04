@@ -17,6 +17,7 @@
 - Proxy: `src/proxy.ts`, ao lado de `src/app`, conforme a convenção do Next.js 16.5.0; a lógica de sessão fica em `src/lib/supabase/proxy.ts`.
 - Decisao: migration adicional restringe execucao de `handle_new_user()` e da preexistente `rls_auto_enable()` apos alertas; leituras de sessao ficam em `Suspense` por `cacheComponents`.
 - Cadastro e recuperação sempre retornam mensagens genéricas para não revelar se o e-mail existe; nenhum usuário ou dado de teste foi criado.
+- Erros de infraestrutura no cadastro são exibidos genericamente; e-mails já cadastrados mantêm resposta indistinguível.
 
 ## Esqueleto do app
 

@@ -82,7 +82,7 @@ export async function signUp(
 
   try {
     const supabase = await createClient();
-    await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
       options: {
@@ -90,11 +90,21 @@ export async function signUp(
         emailRedirectTo: confirmationUrl("/"),
       },
     });
+
+    if (error) {
+      if (error.code === "user_already_exists") {
+        return { ok: true };
+      }
+
+      return { ok: false, formError: mapAuthError(error) };
+    }
   } catch {
-    // Mantém a mesma resposta para não revelar se o e-mail está cadastrado.
+    return {
+      ok: false,
+      formError: "Não foi possível concluir o cadastro agora. Tente novamente.",
+    };
   }
 
-  // A resposta não distingue e-mails novos, cadastrados ou indisponibilidade.
   return { ok: true };
 }
 
