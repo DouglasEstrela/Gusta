@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
-import { UserHeader } from "@/app/(app)/user-header";
 import { NavigationMenu } from "@/app/(app)/navigation-menu";
-import { RewardHeaderSummary } from "@/app/(app)/reward-header-summary";
+import { UserHeader } from "@/app/(app)/user-header";
 import { VoiceAssistant } from "@/features/voz/components/VoiceAssistant";
 
 export const metadata: Metadata = {
@@ -16,25 +17,29 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <aside aria-label="Navegação do aplicativo" className="app-sidebar">
-        <Suspense fallback={<div aria-busy="true" />}>
-          <NavigationMenu />
-        </Suspense>
-      </aside>
       <div className="app-content">
         <header className="app-header">
-          <Suspense fallback={<div aria-busy="true" />}>
-            <NavigationMenu />
-          </Suspense>
+          <span aria-hidden="true" className="app-header-spacer" />
+          <Link aria-label="GUSTA — Início" className="app-brand" href="/">
+            <Image
+              alt="GUSTA"
+              height={48}
+              priority
+              src="/gusta-logo.svg"
+              width={206}
+            />
+          </Link>
           <Suspense fallback={<div aria-busy="true" />}>
             <UserHeader />
           </Suspense>
-          <Suspense fallback={<div aria-busy="true" />}>
-            <RewardHeaderSummary />
-          </Suspense>
         </header>
-        <main id="conteudo">{children}</main>
+        <main id="conteudo">
+          <div className="page-content">{children}</div>
+        </main>
       </div>
+      <Suspense fallback={<div aria-busy="true" />}>
+        <NavigationMenu />
+      </Suspense>
       <VoiceAssistant />
     </div>
   );

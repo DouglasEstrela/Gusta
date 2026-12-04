@@ -1,6 +1,5 @@
 import { getUnreadReminderCount } from "@/features/alarmes/queries";
-import { MobileNavigation } from "@/app/(app)/mobile-navigation";
-import { DesktopNavigationLinks } from "@/app/(app)/desktop-navigation-links";
+import { BottomNavigation } from "@/app/(app)/bottom-navigation";
 
 export async function NavigationMenu() {
   let unreadCount = 0;
@@ -9,10 +8,5 @@ export async function NavigationMenu() {
   } catch {
     /* contagem opcional */
   }
-  return (
-    <>
-      <DesktopNavigationLinks unreadCount={unreadCount} />
-      <MobileNavigation unreadCount={unreadCount} />
-    </>
-  );
+  return <BottomNavigation unreadCount={unreadCount} />;
 }

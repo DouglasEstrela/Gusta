@@ -69,3 +69,9 @@
 - O reconhecimento usa a Web Speech API do navegador em pt-BR; o GUSTA não armazena áudio nem transcrições, e a fala só é ativada por ação do usuário.
 - Limites deliberados: um comando por vez, sem síntese de voz ou IA, e suporte apenas a português do Brasil.
 - Por decisão própria, compromisso sem data retorna uma orientação para incluir a data; horário sem data em tarefa ou lembrete usa hoje no fuso do perfil.
+
+## Navegação e hierarquia
+
+- A navegação inferior agrupa destinos em quatro áreas expansíveis; Início fica como atalho e Perfil/Configurações ficam no menu circular da conta.
+- O painel acima da barra permite navegar com os links agrupados sem ocupar a tela permanentemente; a entrada usa movimento curto e desativa animações para quem prefere movimento reduzido.
+- O Início mantém seus cartões Bento; páginas internas ganham uma superfície comum, com largura máxima e espaço inferior para não ficarem sob a navegação fixa.
