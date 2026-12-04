@@ -202,6 +202,7 @@ export function SignInScreen({
               key={mode}
               next={next}
               pendingLabel={signingUp ? "Criando sua conta…" : "Entrando…"}
+              showRememberMe={!signingUp}
               submitLabel={signingUp ? "Criar conta" : "Entrar"}
               successMessage={
                 signingUp
@@ -212,6 +213,9 @@ export function SignInScreen({
           </div>
         </div>
       </section>
+      <footer className="sign-in-footer">
+        © 2026 Gusta · Seus dados ficam protegidos
+      </footer>
     </div>
   );
 }

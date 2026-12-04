@@ -154,7 +154,9 @@ export async function signIn(
   }
 
   try {
-    const supabase = await createClient();
+    const supabase = await createClient({
+      rememberMe: readField(formData, "rememberMe") === "on",
+    });
     const { error } = await supabase.auth.signInWithPassword(parsed.data);
 
     if (error) {

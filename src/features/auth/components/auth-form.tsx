@@ -25,6 +25,7 @@ type AuthFormProps = {
   pendingLabel: string;
   next?: string;
   afterSubmit?: ReactNode;
+  showRememberMe?: boolean;
 };
 
 export function AuthForm({
@@ -35,6 +36,7 @@ export function AuthForm({
   pendingLabel,
   next,
   afterSubmit,
+  showRememberMe = false,
 }: AuthFormProps) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
   const [visiblePasswords, setVisiblePasswords] = useState<string[]>([]);
@@ -90,6 +92,13 @@ export function AuthForm({
           </div>
         );
       })}
+
+      {showRememberMe ? (
+        <label className="auth-remember">
+          <input name="rememberMe" type="checkbox" />
+          <span>Manter conectado</span>
+        </label>
+      ) : null}
 
       <div aria-atomic="true" aria-live="polite">
         {state.formError ? <p role="alert">{state.formError}</p> : null}
