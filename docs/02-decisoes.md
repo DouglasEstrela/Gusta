@@ -56,3 +56,7 @@
 - Loja: compra, equipamento e remoção são executados apenas pelas funções SECURITY DEFINER do banco; as tabelas não permitem escrita direta pelo usuário.
 - O catálogo é semeado por migration com 14 itens e os preços definidos no escopo; avatares, molduras e títulos usam símbolos/texto até o redesign.
 - `sort_order` preserva a ordem dos itens no pedido; `user_items` e `user_equipped` incluem `created_at` para cumprir o padrão de auditoria do `AGENTS.md`.
+
+- Perfil: aceita fusos IANA reconhecidos por `Intl`, com os fusos brasileiros primeiro; fuso inválido anterior usa `America/Sao_Paulo` na exibição.
+- Estatísticas usam semanas de segunda a domingo no fuso do perfil; janelas de 30 dias são locais e inclusivas, e séries de quatro semanas são limitadas a 5.000 linhas.
+- Nenhuma migration ou biblioteca nova; estatísticas usam contagens exatas quando possível e atualizações ficam sob RLS do usuário autenticado.
