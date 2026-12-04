@@ -191,7 +191,7 @@ button {
 }
 
 .app-header-spacer {
-  grid-column: 3;
+  grid-column: 1;
 }
 
 .app-brand {
@@ -207,9 +207,9 @@ button {
 }
 
 .user-header {
-  grid-column: 1;
+  grid-column: 3;
   grid-row: 1;
-  justify-self: start;
+  justify-self: end;
   min-width: 0;
 }
 
@@ -226,10 +226,10 @@ button {
   color: var(--theme-surface);
   display: grid;
   font-weight: 700;
-  height: 2.75rem;
+  height: 2rem;
   justify-items: center;
   padding: 0;
-  width: 2.75rem;
+  width: 2rem;
 }
 
 .profile-menu-panel {
@@ -1955,19 +1955,15 @@ a:focus-visible {
     display: none;
   }
 
-  .app-header {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
   .app-brand {
     grid-column: 2;
     justify-self: center;
   }
 
   .user-header {
-    grid-column: 1;
+    grid-column: 3;
     grid-row: 1;
-    justify-self: start;
+    justify-self: end;
   }
 
   .bottom-navigation-panel {
