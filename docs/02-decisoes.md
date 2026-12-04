@@ -60,3 +60,7 @@
 - Perfil: aceita fusos IANA reconhecidos por `Intl`, com os fusos brasileiros primeiro; fuso inválido anterior usa `America/Sao_Paulo` na exibição.
 - Estatísticas usam semanas de segunda a domingo no fuso do perfil; janelas de 30 dias são locais e inclusivas, e séries de quatro semanas são limitadas a 5.000 linhas.
 - Nenhuma migration ou biblioteca nova; estatísticas usam contagens exatas quando possível e atualizações ficam sob RLS do usuário autenticado.
+
+- Alarmes usam tabelas separadas e cron por minuto → Edge Function → Web Push; eventos no app são a rede de segurança. Recorrências disparam uma vez e saltam ocorrências perdidas. Contato VAPID: mailto:contato@gusta.app.
+
+- A extensão pg_net não aceita ALTER EXTENSION SET SCHEMA no Postgres deste projeto; mantive a instalação existente sem remoção e corrigi os índices de FKs.
