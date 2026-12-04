@@ -9,6 +9,8 @@ import { HomeToday } from "@/features/inicio/components/home-today";
 import { HomeErrorBoundary } from "@/features/inicio/components/home-error-boundary";
 import { HomeUpcomingEvents } from "@/features/agenda/components/home-upcoming-events";
 import { HomeGoals } from "@/features/metas/components/home-goals";
+import { HomeHabits } from "@/features/habitos/components/home-habits";
+import { HomeSelfcare } from "@/features/autocuidado/components/home-selfcare";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -49,6 +51,16 @@ export default function HomePage() {
       <Suspense fallback={<p>Carregando...</p>}>
         <HomeErrorBoundary>
           <HomeGoals />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeHabits />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeSelfcare />
         </HomeErrorBoundary>
       </Suspense>
     </div>
