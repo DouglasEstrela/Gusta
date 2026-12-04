@@ -1902,6 +1902,7 @@ a:focus-visible {
 
 .sign-in-card form .auth-remember input {
   accent-color: var(--theme-auth-submit);
+  color-scheme: light;
   flex: 0 0 auto;
   height: 1.1rem;
   margin: 0;
