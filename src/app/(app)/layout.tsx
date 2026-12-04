@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NavigationMenu } from "@/app/(app)/navigation-menu";
+import { RewardHeaderSummary } from "@/app/(app)/reward-header-summary";
 import { UserHeader } from "@/app/(app)/user-header";
 import { VoiceAssistant } from "@/features/voz/components/VoiceAssistant";
 
@@ -20,7 +21,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <div className="app-content">
         <header className="app-header">
           <div className="app-header-inner">
-            <span aria-hidden="true" className="app-header-spacer" />
+            <Suspense fallback={<div aria-busy="true" />}>
+              <RewardHeaderSummary />
+            </Suspense>
             <Link aria-label="GUSTA — Início" className="app-brand" href="/">
               <Image
                 alt="GUSTA"

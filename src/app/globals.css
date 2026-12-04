@@ -189,16 +189,12 @@ button {
 .app-header-inner {
   align-items: center;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   margin-inline: auto;
   max-width: 96rem;
   min-height: 3rem;
   min-width: 0;
   position: relative;
-}
-
-.app-header-spacer {
-  display: none;
 }
 
 .app-brand {
@@ -217,6 +213,34 @@ button {
 
 .user-header {
   min-width: 0;
+}
+
+.reward-header-summary {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  color: var(--theme-surface-text);
+  font-size: 0.875rem;
+  margin-block: 0;
+  margin-inline-start: calc(var(--theme-spacing-base) * 3);
+  max-width: calc(50% - var(--theme-spacing-base) * 2);
+  padding: calc(var(--theme-spacing-base) * 2)
+    calc(var(--theme-spacing-base) * 3);
+  position: relative;
+  z-index: 1;
+}
+
+.reward-header-summary a {
+  align-items: center;
+  color: var(--theme-surface-text);
+  display: flex;
+  gap: calc(var(--theme-spacing-base) * 1.5);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-content:has(.home-page) .reward-header-summary a {
+  color: var(--theme-surface-text);
 }
 
 .profile-menu {
@@ -831,8 +855,7 @@ button {
 .home-tile--habits,
 .home-tile--selfcare,
 .home-tile--diary,
-.home-tile--workload,
-.home-tile--rewards {
+.home-tile--workload {
   padding: calc(var(--theme-spacing-base) * 4);
 }
 
@@ -925,11 +948,7 @@ button {
   }
 
   .home-tile--workload {
-    grid-column: span 4;
-  }
-
-  .home-tile--rewards {
-    grid-column: span 2;
+    grid-column: span 6;
   }
 
   .home-indicators {
@@ -951,11 +970,7 @@ button {
   }
 
   .home-page:has(.home-empty-state) .home-tile--workload {
-    grid-column: span 4;
-  }
-
-  .home-page:has(.home-empty-state) .home-tile--rewards {
-    grid-column: span 2;
+    grid-column: span 6;
   }
 }
 
@@ -992,13 +1007,12 @@ button {
   }
 
   .home-tile--selfcare,
-  .home-tile--diary,
-  .home-tile--rewards {
+  .home-tile--diary {
     grid-column: span 4;
   }
 
   .home-tile--workload {
-    grid-column: span 8;
+    grid-column: span 12;
   }
 
   .home-indicators {
@@ -1030,8 +1044,7 @@ button {
   .home-tile--habits,
   .home-tile--selfcare,
   .home-tile--diary,
-  .home-tile--workload,
-  .home-tile--rewards {
+  .home-tile--workload {
     padding: calc(var(--theme-spacing-base) * 5);
   }
 }
@@ -1061,11 +1074,7 @@ button {
   }
 
   .home-page:has(.home-empty-state) .home-tile--workload {
-    grid-column: span 8;
-  }
-
-  .home-page:has(.home-empty-state) .home-tile--rewards {
-    grid-column: span 4;
+    grid-column: span 12;
   }
 
   .home-empty-state ul {
@@ -1959,6 +1968,16 @@ a:focus-visible {
 @media (max-width: 480px) {
   .app-header {
     padding-inline: calc(var(--theme-spacing-base) * 4);
+  }
+
+  .reward-header-summary {
+    margin-inline-start: var(--theme-spacing-base);
+    padding: calc(var(--theme-spacing-base) * 1.5)
+      calc(var(--theme-spacing-base) * 2);
+  }
+
+  .reward-header-summary-details {
+    display: none;
   }
 
   .user-header {
