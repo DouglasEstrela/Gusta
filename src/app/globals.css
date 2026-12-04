@@ -138,6 +138,10 @@ button {
   overflow-y: auto;
 }
 
+.app-content:has(.home-page) {
+  background: var(--theme-home-background);
+}
+
 .app-header {
   align-items: center;
   background: var(--theme-background);
@@ -425,6 +429,10 @@ button {
   top: 0;
   z-index: 8;
   backdrop-filter: blur(12px);
+}
+
+.app-content:has(.home-page) .app-header {
+  background: color-mix(in srgb, var(--theme-home-background) 94%, transparent);
 }
 
 .home-page {
