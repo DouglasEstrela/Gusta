@@ -5,6 +5,7 @@ import * as z from "zod";
 import { safeRedirect } from "@/lib/auth/redirect";
 import { createClient } from "@/lib/supabase/server";
 import {
+  confirmEmailSchema,
   requestPasswordResetSchema,
   signInSchema,
   signUpSchema,
@@ -59,8 +60,39 @@ function siteUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 }
 
-function confirmationUrl(next: string) {
-  const url = new URL("/auth/confirm", siteUrl());
+export async function confirmEmail(formData: FormData) {
+  const parsed = confirmEmailSchema.safeParse({
+    tokenHash: readField(formData, "tokenHash"),
+    type: readField(formData, "type"),
+    next: readField(formData, "next"),
+  });
+
+  if (!parsed.success) {
+    redirect("/entrar?erro=link-invalido");
+  }
+
+  let verified = false;
+
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.verifyOtp({
+      token_hash: parsed.data.tokenHash,
+      type: parsed.data.type,
+    });
+    verified = !error;
+  } catch {
+    verified = false;
+  }
+
+  if (!verified) {
+    redirect("/entrar?erro=link-invalido");
+  }
+
+  redirect(safeRedirect(parsed.data.next));
+}
+
+function confirmationUrl(next: string, path = "/auth/confirm") {
+  const url = new URL(path, siteUrl());
   url.searchParams.set("next", next);
   return url.toString();
 }

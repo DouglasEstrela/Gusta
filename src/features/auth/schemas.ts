@@ -39,6 +39,12 @@ export const signInSchema = z.object({
 
 export const requestPasswordResetSchema = z.object({ email: emailSchema });
 
+export const confirmEmailSchema = z.object({
+  tokenHash: z.string().min(1),
+  type: z.enum(["signup", "email"]),
+  next: z.string(),
+});
+
 export const updatePasswordSchema = z
   .object({
     password: passwordSchema,
