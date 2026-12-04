@@ -232,10 +232,14 @@ button {
   color: var(--theme-surface);
   display: grid;
   font-weight: 700;
-  height: 2rem;
+  height: 2.75rem;
   justify-items: center;
   padding: 0;
-  width: 2rem;
+  width: 2.75rem;
+}
+
+.user-header {
+  margin-right: calc(var(--theme-spacing-base) * 3);
 }
 
 .profile-menu-panel {
@@ -1955,6 +1959,10 @@ a:focus-visible {
 @media (max-width: 480px) {
   .app-header {
     padding-inline: calc(var(--theme-spacing-base) * 4);
+  }
+
+  .user-header {
+    margin-right: var(--theme-spacing-base);
   }
 
   .bottom-navigation-panel {
