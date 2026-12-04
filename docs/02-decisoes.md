@@ -47,3 +47,6 @@
 
 - Hábitos e autocuidado: criadas `habits`, `habit_checkins` e `selfcare_logs`, com RLS por usuário e limites validados no servidor.
 - A semana dos hábitos vai de segunda ao dia selecionado; dias futuros não entram no resumo parcial.
+
+- Diário: criada `public.diary_entries` com uma entrada por usuário e dia; a interpretação é um resumo determinístico, sem chamadas externas.
+- `src/lib/time.ts` usa a conversão de fuso da Agenda para intervalos locais `[início, fim)`; datas futuras são bloqueadas no fuso do perfil.
