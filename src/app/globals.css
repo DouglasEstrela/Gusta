@@ -432,7 +432,9 @@ button {
 .home-tile {
   background: var(--theme-surface);
   border: 1px solid var(--theme-border);
-  border-radius: calc(var(--theme-radius-base) * 1.5);
+  border-radius: calc(var(--theme-radius-base) * 2);
+  box-shadow: 0 0.35rem 1.2rem
+    color-mix(in srgb, var(--theme-text) 5%, transparent);
   min-width: 0;
   overflow: hidden;
   padding: calc(var(--theme-spacing-base) * 5);
@@ -449,12 +451,27 @@ button {
   padding: 0;
 }
 
+.home-tile--welcome .home-heading::before {
+  background: color-mix(in srgb, var(--theme-action) 12%, var(--theme-surface));
+  border-radius: 999px;
+  color: var(--theme-action);
+  content: "GUSTA · VISÃO GERAL";
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: calc(var(--theme-spacing-base) * 4);
+  padding: calc(var(--theme-spacing-base) * 1.5)
+    calc(var(--theme-spacing-base) * 3);
+}
+
 .home-tile--welcome {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--theme-action) 9%, var(--theme-surface)),
+    color-mix(in srgb, var(--theme-action) 11%, var(--theme-surface)),
     var(--theme-surface) 72%
   );
+  border-left: 4px solid var(--theme-action);
   padding: calc(var(--theme-spacing-base) * 7);
 }
 
@@ -494,6 +511,10 @@ button {
   padding: calc(var(--theme-spacing-base) * 3);
 }
 
+.home-tile--matrix .matrix-quadrant:hover {
+  border-color: var(--theme-action);
+}
+
 .home-tile--matrix .matrix-quadrant h3 {
   margin-top: 0;
 }
@@ -506,6 +527,18 @@ button {
 .home-tile--today .task-item,
 .home-tile--inbox .task-item {
   padding-block: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-tile--today {
+  border-top: 3px solid var(--theme-warning);
+}
+
+.home-tile--matrix {
+  border-top: 3px solid var(--theme-success);
+}
+
+.home-tile--inbox {
+  border-top: 3px solid var(--theme-action);
 }
 
 .home-indicators {
@@ -545,27 +578,117 @@ button {
   padding: calc(var(--theme-spacing-base) * 4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .home-page {
     gap: calc(var(--theme-spacing-base) * 4);
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .home-tile--welcome,
+  .home-tile--welcome {
+    grid-column: span 4;
+  }
+
   .home-tile--indicators {
-    grid-column: 1 / -1;
+    grid-column: span 2;
   }
 
   .home-tile--matrix {
-    grid-column: span 7;
+    grid-column: span 4;
   }
 
   .home-tile--today {
-    grid-column: span 5;
+    grid-column: span 2;
   }
 
-  .home-tile--inbox {
+  .home-tile--inbox,
+  .home-tile--events,
+  .home-tile--reminders,
+  .home-tile--goals {
+    grid-column: span 3;
+  }
+
+  .home-tile--habits,
+  .home-tile--selfcare,
+  .home-tile--diary {
+    grid-column: span 2;
+  }
+
+  .home-tile--workload {
+    grid-column: span 4;
+  }
+
+  .home-tile--rewards {
+    grid-column: span 2;
+  }
+
+  .home-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-page {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .home-tile--welcome {
+    grid-column: span 8;
+  }
+
+  .home-tile--indicators {
+    grid-column: span 4;
+  }
+
+  .home-tile--matrix {
+    grid-column: span 8;
+  }
+
+  .home-tile--today {
+    grid-column: span 4;
+  }
+
+  .home-tile--inbox,
+  .home-tile--events {
     grid-column: span 6;
+  }
+
+  .home-tile--reminders,
+  .home-tile--goals,
+  .home-tile--habits {
+    grid-column: span 4;
+  }
+
+  .home-tile--selfcare,
+  .home-tile--diary,
+  .home-tile--rewards {
+    grid-column: span 4;
+  }
+
+  .home-tile--workload {
+    grid-column: span 8;
+  }
+
+  .home-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-tile--welcome .home-heading {
+    max-width: 50rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .home-page {
+    gap: calc(var(--theme-spacing-base) * 5);
+  }
+
+  .home-tile--welcome,
+  .home-tile--matrix {
+    padding: calc(var(--theme-spacing-base) * 7);
+  }
+
+  .home-tile--indicators {
+    padding: calc(var(--theme-spacing-base) * 5);
   }
 
   .home-tile--events,
@@ -576,11 +699,7 @@ button {
   .home-tile--diary,
   .home-tile--workload,
   .home-tile--rewards {
-    grid-column: span 4;
-  }
-
-  .home-indicators {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: calc(var(--theme-spacing-base) * 5);
   }
 }
 

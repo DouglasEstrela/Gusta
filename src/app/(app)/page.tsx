@@ -29,6 +29,13 @@ export default function HomePage() {
           </HomeErrorBoundary>
         </Suspense>
       </div>
+      <div className="home-tile home-tile--indicators">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeIndicators data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
       <div className="home-tile home-tile--matrix">
         <Suspense fallback={<p>Carregando...</p>}>
           <HomeErrorBoundary>
@@ -40,13 +47,6 @@ export default function HomePage() {
         <Suspense fallback={<p>Carregando...</p>}>
           <HomeErrorBoundary>
             <HomeToday data={data} />
-          </HomeErrorBoundary>
-        </Suspense>
-      </div>
-      <div className="home-tile home-tile--indicators">
-        <Suspense fallback={<p>Carregando...</p>}>
-          <HomeErrorBoundary>
-            <HomeIndicators data={data} />
           </HomeErrorBoundary>
         </Suspense>
       </div>
