@@ -22,71 +22,97 @@ export default function HomePage() {
   const data = getHomeData();
   return (
     <div className="home-page">
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeHeader data={data} />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeMatrix data={data} />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeToday data={data} />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeIndicators data={data} />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeInbox data={data} />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeUpcomingEvents />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeUpcomingReminders />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeGoals />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeHabits />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeSelfcare />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeDiary />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeWorkload />
-        </HomeErrorBoundary>
-      </Suspense>
-      <Suspense fallback={<p>Carregando...</p>}>
-        <HomeErrorBoundary>
-          <HomeRewards />
-        </HomeErrorBoundary>
-      </Suspense>
+      <div className="home-tile home-tile--welcome">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeHeader data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--matrix">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeMatrix data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--today">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeToday data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--indicators">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeIndicators data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--inbox">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeInbox data={data} />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--events">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeUpcomingEvents />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--reminders">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeUpcomingReminders />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--goals">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeGoals />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--habits">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeHabits />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--selfcare">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeSelfcare />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--diary">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeDiary />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--workload">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeWorkload />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
+      <div className="home-tile home-tile--rewards">
+        <Suspense fallback={<p>Carregando...</p>}>
+          <HomeErrorBoundary>
+            <HomeRewards />
+          </HomeErrorBoundary>
+        </Suspense>
+      </div>
     </div>
   );
 }

@@ -414,6 +414,176 @@ button {
   padding: calc(var(--theme-spacing-base) * 2) 0;
 }
 
+/* Home de apresentação: blocos bento com hierarquia e conteúdo responsivos. */
+.app-header {
+  background: color-mix(in srgb, var(--theme-background) 94%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  backdrop-filter: blur(12px);
+}
+
+.home-page {
+  align-items: stretch;
+  gap: calc(var(--theme-spacing-base) * 4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-tile {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: calc(var(--theme-radius-base) * 1.5);
+  min-width: 0;
+  overflow: hidden;
+  padding: calc(var(--theme-spacing-base) * 5);
+}
+
+.home-tile:empty {
+  display: none;
+}
+
+.home-tile .home-heading,
+.home-tile .home-block {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.home-tile--welcome {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-action) 9%, var(--theme-surface)),
+    var(--theme-surface) 72%
+  );
+  padding: calc(var(--theme-spacing-base) * 7);
+}
+
+.home-heading h1 {
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-heading p {
+  color: var(--theme-text-secondary);
+  margin-bottom: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-heading p:last-child {
+  color: var(--theme-text);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.home-tile h2 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.home-tile--matrix .matrix-grid {
+  gap: calc(var(--theme-spacing-base) * 3);
+}
+
+.home-tile--matrix .matrix-quadrant {
+  background: color-mix(
+    in srgb,
+    var(--theme-background) 68%,
+    var(--theme-surface)
+  );
+  padding: calc(var(--theme-spacing-base) * 3);
+}
+
+.home-tile--matrix .matrix-quadrant h3 {
+  margin-top: 0;
+}
+
+.home-tile--matrix .matrix-quadrant > p {
+  color: var(--theme-text-secondary);
+  font-size: 0.9rem;
+}
+
+.home-tile--today .task-item,
+.home-tile--inbox .task-item {
+  padding-block: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-indicators {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-indicators a {
+  background: color-mix(
+    in srgb,
+    var(--theme-background) 68%,
+    var(--theme-surface)
+  );
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 1.5);
+  height: 100%;
+  padding: calc(var(--theme-spacing-base) * 3);
+  text-decoration: none;
+}
+
+.home-indicators strong {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.home-tile--events,
+.home-tile--reminders,
+.home-tile--goals,
+.home-tile--habits,
+.home-tile--selfcare,
+.home-tile--diary,
+.home-tile--workload,
+.home-tile--rewards {
+  padding: calc(var(--theme-spacing-base) * 4);
+}
+
+@media (min-width: 768px) {
+  .home-page {
+    gap: calc(var(--theme-spacing-base) * 4);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .home-tile--welcome,
+  .home-tile--indicators {
+    grid-column: 1 / -1;
+  }
+
+  .home-tile--matrix {
+    grid-column: span 7;
+  }
+
+  .home-tile--today {
+    grid-column: span 5;
+  }
+
+  .home-tile--inbox {
+    grid-column: span 6;
+  }
+
+  .home-tile--events,
+  .home-tile--reminders,
+  .home-tile--goals,
+  .home-tile--habits,
+  .home-tile--selfcare,
+  .home-tile--diary,
+  .home-tile--workload,
+  .home-tile--rewards {
+    grid-column: span 4;
+  }
+
+  .home-indicators {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .workload-page {
   display: grid;
   gap: calc(var(--theme-spacing-base) * 4);
