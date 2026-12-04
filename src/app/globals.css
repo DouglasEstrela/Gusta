@@ -578,6 +578,59 @@ button {
   padding: calc(var(--theme-spacing-base) * 4);
 }
 
+.home-empty-state {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 3);
+}
+
+.home-empty-state h2,
+.home-empty-state p {
+  margin: 0;
+}
+
+.home-empty-state ul {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-empty-state li {
+  background: color-mix(
+    in srgb,
+    var(--theme-background) 72%,
+    var(--theme-surface)
+  );
+  border: 1px solid var(--theme-border);
+  border-left: 3px solid var(--theme-action);
+  border-radius: var(--theme-radius-base);
+  padding: calc(var(--theme-spacing-base) * 2)
+    calc(var(--theme-spacing-base) * 3);
+}
+
+.home-empty-state .home-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 2);
+}
+
+.home-empty-state .home-actions > a:not(.button-link) {
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  display: inline-block;
+  padding: calc(var(--theme-spacing-base) * 2)
+    calc(var(--theme-spacing-base) * 3);
+  text-decoration: none;
+}
+
+.home-page:has(.home-empty-state) .home-tile--matrix,
+.home-page:has(.home-empty-state) .home-tile--today,
+.home-page:has(.home-empty-state) .home-tile--indicators {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .home-page {
     gap: calc(var(--theme-spacing-base) * 4);
@@ -623,6 +676,28 @@ button {
 
   .home-indicators {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--welcome,
+  .home-page:has(.home-empty-state) .home-tile--inbox {
+    grid-column: span 3;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--events,
+  .home-page:has(.home-empty-state) .home-tile--reminders,
+  .home-page:has(.home-empty-state) .home-tile--goals,
+  .home-page:has(.home-empty-state) .home-tile--habits,
+  .home-page:has(.home-empty-state) .home-tile--selfcare,
+  .home-page:has(.home-empty-state) .home-tile--diary {
+    grid-column: span 2;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--workload {
+    grid-column: span 4;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--rewards {
+    grid-column: span 2;
   }
 }
 
@@ -700,6 +775,43 @@ button {
   .home-tile--workload,
   .home-tile--rewards {
     padding: calc(var(--theme-spacing-base) * 5);
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-page:has(.home-empty-state) .home-tile--welcome {
+    grid-column: span 5;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--inbox {
+    grid-column: span 7;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--events {
+    grid-column: span 5;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--reminders {
+    grid-column: span 3;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--goals,
+  .home-page:has(.home-empty-state) .home-tile--habits,
+  .home-page:has(.home-empty-state) .home-tile--selfcare,
+  .home-page:has(.home-empty-state) .home-tile--diary {
+    grid-column: span 4;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--workload {
+    grid-column: span 8;
+  }
+
+  .home-page:has(.home-empty-state) .home-tile--rewards {
+    grid-column: span 4;
+  }
+
+  .home-empty-state ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
