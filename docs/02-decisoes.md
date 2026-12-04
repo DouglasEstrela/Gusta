@@ -50,3 +50,5 @@
 
 - Diário: criada `public.diary_entries` com uma entrada por usuário e dia; a interpretação é um resumo determinístico, sem chamadas externas.
 - `src/lib/time.ts` usa a conversão de fuso da Agenda para intervalos locais `[início, fim)`; datas futuras são bloqueadas no fuso do perfil.
+
+- Carga de atividades: pesos, capacidade de referência e faixas ficam centralizados em `src/features/carga/config.ts`; a semana usa os sete dias a partir da data selecionada, eventos recorrentes seguem a expansão semanal da Agenda e eventos que cruzam dias têm sua duração dividida pelo fuso do perfil.
