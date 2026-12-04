@@ -101,6 +101,23 @@ describe("expansão semanal", () => {
     );
     expect(expanded[1].starts_at).toBe("2026-04-07T13:30:00.000Z");
   });
+
+  it("mantém o horário de parede ao atravessar o início do horário de verão", () => {
+    const expanded = expandWeeklySeries(
+      series({
+        starts_at: "2026-03-06T14:00:00.000Z",
+        ends_at: "2026-03-06T15:00:00.000Z",
+        timezone: "America/New_York",
+        recurrence_weekdays: [5],
+      }),
+      "2026-03-06",
+      "2026-03-13",
+    );
+    expect(expanded.map((item) => item.starts_at)).toEqual([
+      "2026-03-06T14:00:00.000Z",
+      "2026-03-13T13:00:00.000Z",
+    ]);
+  });
 });
 
 describe("intervalos e calendário", () => {

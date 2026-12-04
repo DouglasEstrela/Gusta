@@ -17,11 +17,16 @@ export function AgendaTaskItemView({
     <li className="agenda-item agenda-task-item">
       <form action={action} className="agenda-task-check">
         <input type="hidden" name="id" value={item.id} />
-        <input type="hidden" name="status" value="done" />
+        <input
+          type="hidden"
+          name="status"
+          value={item.status === "done" ? "pending" : "done"}
+        />
         <label>
           <input
             type="checkbox"
-            aria-label={`Concluir tarefa ${item.title}`}
+            checked={item.status === "done"}
+            aria-label={`${item.status === "done" ? "Reabrir" : "Concluir"} tarefa ${item.title}`}
             disabled={pending}
             onChange={(event) => event.currentTarget.form?.requestSubmit()}
           />

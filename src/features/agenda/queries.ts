@@ -61,6 +61,7 @@ export type AgendaTaskItem = {
   due_date: string;
   due_time: string | null;
   quadrant: AgendaTask["quadrant"];
+  status: AgendaTask["status"];
   starts_at: string;
   ends_at: string;
   overdue: boolean;
@@ -103,6 +104,7 @@ export async function getAgendaRange(
   startDate: string,
   endDate: string,
   includeTasks = true,
+  includeCompleted = false,
 ) {
   const supabase = await createClient();
   const {
@@ -133,6 +135,14 @@ export async function getAgendaRange(
   const rangeEnd = new Date(
     Date.parse(zonedDateTimeToIso(addDays(endDate, 1), "00:00", timezone)) - 1,
   ).toISOString();
+  let taskQuery = supabase
+    .from("tasks")
+    .select("*")
+    .eq("user_id", user.id)
+    .gte("due_date", startDate)
+    .lte("due_date", endDate);
+  if (!includeCompleted) taskQuery = taskQuery.eq("status", "pending");
+
   const [singleResult, seriesResult, taskResult] = await Promise.all([
     supabase
       .from("events")
@@ -147,15 +157,7 @@ export async function getAgendaRange(
       .eq("user_id", user.id)
       .eq("recurrence", "weekly")
       .lte("starts_at", rangeEnd),
-    includeTasks
-      ? supabase
-          .from("tasks")
-          .select("*")
-          .eq("user_id", user.id)
-          .eq("status", "pending")
-          .gte("due_date", startDate)
-          .lte("due_date", endDate)
-      : Promise.resolve({ data: [], error: null }),
+    includeTasks ? taskQuery : Promise.resolve({ data: [], error: null }),
   ]);
   if (singleResult.error || seriesResult.error || taskResult.error) {
     throw new Error("Não foi possível carregar a agenda.");
@@ -205,9 +207,10 @@ export async function getAgendaRange(
       due_date: task.due_date!,
       due_time: task.due_time,
       quadrant: task.quadrant,
+      status: task.status,
       starts_at: startsAt,
       ends_at: startsAt,
-      overdue: isOverdue(task, timezone),
+      overdue: task.status === "pending" && isOverdue(task, timezone),
     };
   });
 

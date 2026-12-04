@@ -72,39 +72,50 @@ export function AgendaCalendar({
 
   if (view === "mes") {
     return (
-      <div
-        className="agenda-month-grid"
-        role="list"
-        aria-label="Calendário mensal"
-      >
-        {days.map((day) => {
-          const visible = day.items.slice(0, 3);
-          const more = day.items.length - visible.length;
-          return (
-            <section
-              className="agenda-month-day"
-              key={day.date}
-              role="listitem"
-            >
-              <h2>
-                <Link href={`/agenda?vista=semana&data=${day.date}`}>
-                  {Number(day.date.slice(-2))}
-                </Link>
-              </h2>
-              <ul className="agenda-items">
-                {visible.map((item, index) => (
-                  <DayItem
-                    key={`${item.kind}-${item.id}-${item.occurrenceDate}-${index}`}
-                    item={item}
-                    compact
-                    timezone={timezone}
-                  />
-                ))}
-              </ul>
-              {more > 0 && <p>+{more}</p>}
-            </section>
-          );
-        })}
+      <div className="agenda-month-calendar">
+        <div className="agenda-month-weekdays" aria-hidden="true">
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+          <span>Dom</span>
+        </div>
+        <div
+          className="agenda-month-grid"
+          role="list"
+          aria-label="Calendário mensal"
+        >
+          {days.map((day) => {
+            const visible = day.items.slice(0, 3);
+            const more = day.items.length - visible.length;
+            return (
+              <section
+                className="agenda-month-day"
+                key={day.date}
+                role="listitem"
+              >
+                <h2>
+                  <Link href={`/agenda?vista=semana&data=${day.date}`}>
+                    {Number(day.date.slice(-2))}
+                  </Link>
+                </h2>
+                <ul className="agenda-items">
+                  {visible.map((item, index) => (
+                    <DayItem
+                      key={`${item.kind}-${item.id}-${item.occurrenceDate}-${index}`}
+                      item={item}
+                      compact
+                      timezone={timezone}
+                    />
+                  ))}
+                </ul>
+                {more > 0 && <p>+{more}</p>}
+              </section>
+            );
+          })}
+        </div>
       </div>
     );
   }
