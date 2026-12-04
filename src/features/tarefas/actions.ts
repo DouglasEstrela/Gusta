@@ -80,6 +80,7 @@ export async function createTask(
   const parsed = quickTaskSchema.safeParse({
     title: value(formData, "title"),
     dueDate: value(formData, "dueDate"),
+    dueTime: value(formData, "dueTime"),
     quadrant: value(formData, "quadrant"),
   });
   if (!parsed.success) return validationState(parsed.error);
@@ -93,6 +94,7 @@ export async function createTask(
         user_id: auth.userId,
         title: parsed.data.title,
         due_date: parsed.data.dueDate || null,
+        due_time: parsed.data.dueTime || null,
         quadrant: (parsed.data.quadrant || null) as Quadrant | null,
       }),
   );

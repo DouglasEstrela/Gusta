@@ -44,18 +44,24 @@ export const taskInputSchema = z
     error: "Informe uma data para definir o horário.",
   });
 
-export const quickTaskSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(1, "Informe o título.")
-    .max(200, "Use até 200 caracteres."),
-  dueDate: dateSchema.optional().default(""),
-  quadrant: z
-    .union([z.enum(quadrants.map((item) => item.key)), z.literal("")])
-    .optional()
-    .default(""),
-});
+export const quickTaskSchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(1, "Informe o título.")
+      .max(200, "Use até 200 caracteres."),
+    dueDate: dateSchema.optional().default(""),
+    dueTime: timeSchema.optional().default(""),
+    quadrant: z
+      .union([z.enum(quadrants.map((item) => item.key)), z.literal("")])
+      .optional()
+      .default(""),
+  })
+  .refine((value) => !value.dueTime || value.dueDate, {
+    path: ["dueTime"],
+    error: "Informe uma data para definir o horário.",
+  });
 
 export const taskIdSchema = z.string().uuid("Tarefa inválida.");
 export const moveTaskSchema = z.union([
