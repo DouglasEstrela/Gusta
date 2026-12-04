@@ -64,3 +64,8 @@
 - Alarmes usam tabelas separadas e cron por minuto → Edge Function → Web Push; eventos no app são a rede de segurança. Recorrências disparam uma vez e saltam ocorrências perdidas. Contato VAPID: mailto:contato@gusta.app.
 
 - A extensão pg_net não aceita ALTER EXTENSION SET SCHEMA no Postgres deste projeto; mantive a instalação existente sem remoção e corrigi os índices de FKs.
+
+- Assistente de voz: prévia e execução usam o mesmo parser no servidor e as actions de domínio existentes; nenhuma escrita ocorre antes de confirmação explícita.
+- O reconhecimento usa a Web Speech API do navegador em pt-BR; o GUSTA não armazena áudio nem transcrições, e a fala só é ativada por ação do usuário.
+- Limites deliberados: um comando por vez, sem síntese de voz ou IA, e suporte apenas a português do Brasil.
+- Por decisão própria, compromisso sem data retorna uma orientação para incluir a data; horário sem data em tarefa ou lembrete usa hoje no fuso do perfil.
