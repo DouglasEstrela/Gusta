@@ -71,6 +71,7 @@ button {
   gap: calc(var(--theme-spacing-base) * 3);
   justify-content: space-between;
   padding: calc(var(--theme-spacing-base) * 3);
+  flex-wrap: wrap;
 }
 
 .user-header {
@@ -81,6 +82,19 @@ button {
 
 .user-header p {
   margin: 0;
+}
+
+.reward-header-summary {
+  color: var(--theme-text-secondary);
+  flex: 1 1 100%;
+  font-size: 0.875rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.reward-header-summary a {
+  color: inherit;
 }
 
 .desktop-navigation,
@@ -391,6 +405,91 @@ button {
 
 .home-workload-summary > strong {
   font-size: 1.125rem;
+}
+
+.rewards-page {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rewards-page > h1 {
+  margin-bottom: 0;
+}
+
+.rewards-summary,
+.rewards-rules,
+.rewards-statement {
+  min-width: 0;
+}
+
+.rewards-level {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.rewards-summary progress,
+.home-rewards-summary progress {
+  max-width: 100%;
+  width: min(100%, 24rem);
+}
+
+.rewards-table-wrapper {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.rewards-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.rewards-table th,
+.rewards-table td {
+  border-bottom: 1px solid var(--theme-border);
+  overflow-wrap: anywhere;
+  padding: calc(var(--theme-spacing-base) * 2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rewards-table th:first-child {
+  width: 65%;
+}
+
+.rewards-table th:not(:first-child),
+.rewards-table td {
+  width: 17.5%;
+}
+
+.reward-caps {
+  padding-left: calc(var(--theme-spacing-base) * 5);
+}
+
+.reward-event {
+  border-top: 1px solid var(--theme-border);
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: calc(var(--theme-spacing-base) * 3) 0;
+}
+
+.reward-pagination,
+.home-rewards-summary {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 3);
+  min-width: 0;
+}
+
+.reward-pagination {
+  justify-content: space-between;
+  margin-top: calc(var(--theme-spacing-base) * 3);
 }
 
 .home-actions {
