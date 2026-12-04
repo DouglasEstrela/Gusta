@@ -40,13 +40,26 @@ function databaseError(): TaskActionState {
 }
 
 async function authenticatedClient() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-  if (error || !user) return null;
-  return { supabase, userId: user.id };
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+    if (error || !user) return null;
+    return { supabase, userId: user.id };
+  } catch {
+    return null;
+  }
+}
+
+async function saveTask(mutation: () => Promise<{ error: unknown }>) {
+  try {
+    const result = await mutation();
+    return !result.error;
+  } catch {
+    return false;
+  }
 }
 
 function revalidateTasks() {
@@ -68,13 +81,16 @@ export async function createTask(
   if (!auth)
     return { ok: false, formError: "Entre novamente para salvar sua tarefa." };
 
-  const { error } = await auth.supabase.from("tasks").insert({
-    user_id: auth.userId,
-    title: parsed.data.title,
-    due_date: parsed.data.dueDate || null,
-    quadrant: (parsed.data.quadrant || null) as Quadrant | null,
-  });
-  if (error) return databaseError();
+  const saved = await saveTask(
+    async () =>
+      await auth.supabase.from("tasks").insert({
+        user_id: auth.userId,
+        title: parsed.data.title,
+        due_date: parsed.data.dueDate || null,
+        quadrant: (parsed.data.quadrant || null) as Quadrant | null,
+      }),
+  );
+  if (!saved) return databaseError();
   revalidateTasks();
   return { ok: true };
 }
@@ -97,18 +113,21 @@ export async function updateTask(
   if (!auth)
     return { ok: false, formError: "Entre novamente para salvar sua tarefa." };
 
-  const { error } = await auth.supabase
-    .from("tasks")
-    .update({
-      title: parsed.data.title,
-      notes: parsed.data.notes || null,
-      quadrant: (parsed.data.quadrant || null) as Quadrant | null,
-      due_date: parsed.data.dueDate || null,
-      due_time: parsed.data.dueTime || null,
-    })
-    .eq("id", id.data)
-    .eq("user_id", auth.userId);
-  if (error) return databaseError();
+  const saved = await saveTask(
+    async () =>
+      await auth.supabase
+        .from("tasks")
+        .update({
+          title: parsed.data.title,
+          notes: parsed.data.notes || null,
+          quadrant: (parsed.data.quadrant || null) as Quadrant | null,
+          due_date: parsed.data.dueDate || null,
+          due_time: parsed.data.dueTime || null,
+        })
+        .eq("id", id.data)
+        .eq("user_id", auth.userId),
+  );
+  if (!saved) return databaseError();
   revalidateTasks();
   return { ok: true };
 }
@@ -125,14 +144,15 @@ export async function moveTask(
   if (!auth)
     return { ok: false, formError: "Entre novamente para mover sua tarefa." };
 
-  const { error } = await auth.supabase
-    .from("tasks")
-    .update({
-      quadrant: (quadrant.data || null) as Quadrant | null,
-    })
-    .eq("id", id.data)
-    .eq("user_id", auth.userId);
-  if (error) return databaseError();
+  const saved = await saveTask(
+    async () =>
+      await auth.supabase
+        .from("tasks")
+        .update({ quadrant: (quadrant.data || null) as Quadrant | null })
+        .eq("id", id.data)
+        .eq("user_id", auth.userId),
+  );
+  if (!saved) return databaseError();
   revalidateTasks();
   return { ok: true };
 }
@@ -155,15 +175,19 @@ export async function setTaskDone(
       formError: "Entre novamente para atualizar sua tarefa.",
     };
 
-  const { error } = await auth.supabase
-    .from("tasks")
-    .update({
-      status: status.data,
-      completed_at: status.data === "done" ? new Date().toISOString() : null,
-    })
-    .eq("id", id.data)
-    .eq("user_id", auth.userId);
-  if (error) return databaseError();
+  const saved = await saveTask(
+    async () =>
+      await auth.supabase
+        .from("tasks")
+        .update({
+          status: status.data,
+          completed_at:
+            status.data === "done" ? new Date().toISOString() : null,
+        })
+        .eq("id", id.data)
+        .eq("user_id", auth.userId),
+  );
+  if (!saved) return databaseError();
   revalidateTasks();
   return { ok: true };
 }
@@ -178,12 +202,15 @@ export async function deleteTask(
   if (!auth)
     return { ok: false, formError: "Entre novamente para excluir sua tarefa." };
 
-  const { error } = await auth.supabase
-    .from("tasks")
-    .delete()
-    .eq("id", id.data)
-    .eq("user_id", auth.userId);
-  if (error) return databaseError();
+  const saved = await saveTask(
+    async () =>
+      await auth.supabase
+        .from("tasks")
+        .delete()
+        .eq("id", id.data)
+        .eq("user_id", auth.userId),
+  );
+  if (!saved) return databaseError();
   revalidateTasks();
   return { ok: true };
 }
