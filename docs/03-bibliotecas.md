@@ -48,3 +48,5 @@ Bibliotecas diretas instaladas para a fundação. Versões conferidas no ambient
 - Instalado `zod@4.6.7` para validação server-side, mensagens localizadas e inferência TypeScript. Alternativas avaliadas: validação manual e Valibot; a manual duplica regras sem tipos derivados e Valibot oferece tree shaking mais granular, mas a API escolhida atende ao padrão solicitado e não entra no bundle do navegador.
 - Zod e Valibot têm licença MIT. Como são validadores sem UI, não afetam acessibilidade; os erros são ligados aos campos e anunciados pela interface.
 - Documentação: [Zod API](https://zod.dev/api), [licença Zod](https://github.com/colinhacks/zod/blob/main/LICENSE), [Valibot instalação e tree shaking](https://valibot.dev/guides/installation/), [licença Valibot](https://github.com/open-circle/valibot/blob/main/LICENSE.md).
+
+- web-push@4.0.0 foi escolhido para VAPID e criptografia Web Push na Edge Function; o runtime Edge do Supabase oferece compatibilidade com npm e APIs Node. Não é dependência do navegador nem do Next.js.
