@@ -231,7 +231,7 @@ button {
   padding: calc(var(--theme-spacing-base) * 2)
     calc(var(--theme-spacing-base) * 3);
   position: relative;
-  translate: 3px 1.5px;
+  translate: 6px 1.5px;
   z-index: 1;
 }
 
