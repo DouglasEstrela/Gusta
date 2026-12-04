@@ -52,3 +52,4 @@
 - `src/lib/time.ts` usa a conversão de fuso da Agenda para intervalos locais `[início, fim)`; datas futuras são bloqueadas no fuso do perfil.
 
 - Carga de atividades: pesos, capacidade de referência e faixas ficam centralizados em `src/features/carga/config.ts`; a semana usa os sete dias a partir da data selecionada, eventos recorrentes seguem a expansão semanal da Agenda e eventos que cruzam dias têm sua duração dividida pelo fuso do perfil.
+- Gamificação: o teto diário é serializado por usuário/grupo no banco para evitar concessões concorrentes acima do limite; falhas dos triggers são registradas como aviso sem bloquear a ação original.
