@@ -144,7 +144,7 @@ button {
   --theme-text-secondary: var(--theme-home-text);
 }
 
-.app-content:has(.home-page) a:not(.button-link) {
+.app-content:has(.home-page) a {
   color: var(--theme-home-text);
 }
 
