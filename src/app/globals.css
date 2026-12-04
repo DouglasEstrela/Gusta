@@ -427,6 +427,127 @@ button {
   text-align: left;
 }
 
+.diary-page,
+.diary-day-page {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.diary-page-heading,
+.diary-entry-preview-heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 3);
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.diary-page-heading h1,
+.diary-entry-preview-heading h2,
+.diary-month-nav h2 {
+  margin: 0;
+}
+
+.diary-search {
+  align-items: end;
+}
+
+.diary-month-nav,
+.diary-pagination {
+  justify-content: space-between;
+}
+
+.diary-entry-list {
+  min-width: 0;
+}
+
+.diary-entry-preview {
+  border-bottom: 1px solid var(--theme-border);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: calc(var(--theme-spacing-base) * 4) 0;
+}
+
+.diary-entry-preview-heading > p,
+.diary-entry-excerpt {
+  margin: var(--theme-spacing-base) 0;
+}
+
+.diary-editor,
+.diary-summary {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 3);
+  min-width: 0;
+}
+
+.diary-editor > h2,
+.diary-summary > h2,
+.diary-summary > p {
+  margin: 0;
+}
+
+.diary-form {
+  max-width: none;
+}
+
+.diary-form textarea,
+.diary-delete input {
+  background: var(--theme-background);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius-base);
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: calc(var(--theme-spacing-base) * 2);
+}
+
+.diary-form textarea {
+  min-height: 18rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.diary-character-count {
+  color: var(--theme-text-secondary);
+  margin: 0;
+}
+
+.diary-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--theme-spacing-base) * 3);
+  min-width: 0;
+}
+
+.diary-moods legend {
+  font-weight: 700;
+}
+
+.diary-moods label {
+  align-items: center;
+  display: flex;
+  gap: var(--theme-spacing-base);
+}
+
+.diary-delete {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+
+.diary-summary > section {
+  border-top: 1px solid var(--theme-border);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-top: calc(var(--theme-spacing-base) * 3);
+}
+
+.diary-summary > section h3 {
+  margin-top: 0;
+}
+
 @media (min-width: 768px) {
   .selfcare-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
