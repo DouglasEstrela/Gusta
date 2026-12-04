@@ -140,6 +140,12 @@ button {
 
 .app-content:has(.home-page) {
   background: var(--theme-home-background);
+  --theme-text: var(--theme-home-text);
+  --theme-text-secondary: var(--theme-home-text);
+}
+
+.app-content:has(.home-page) a:not(.button-link) {
+  color: var(--theme-home-text);
 }
 
 .app-header {
