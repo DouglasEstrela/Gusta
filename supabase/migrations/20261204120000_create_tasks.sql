@@ -1,3 +1,4 @@
+-- Classifica tarefas e mantém a propriedade vinculada à conta autenticada.
 create type public.task_quadrant as enum (
   'fazer_agora',
   'planejar',
