@@ -72,7 +72,10 @@ export function zonedDateTimeToIso(
   const [hour, minute] = time.split(":").map(Number);
   const target = Date.UTC(year, month - 1, day, hour, minute);
   let guess = target;
-  for (let attempt = 0; attempt < 4; attempt += 1) {
+  const guesses: number[] = [];
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    if (guesses.includes(guess)) break;
+    guesses.push(guess);
     const parts = dateTimeParts(new Date(guess), timezone);
     const represented = Date.UTC(
       parts.year,
@@ -84,9 +87,29 @@ export function zonedDateTimeToIso(
     );
     const adjustment = target - represented;
     guess += adjustment;
-    if (adjustment === 0) break;
+    if (adjustment === 0) return new Date(guess).toISOString();
   }
-  return new Date(guess).toISOString();
+  const candidates = [...guesses, guess].map((instant) => {
+    const parts = dateTimeParts(new Date(instant), timezone);
+    const represented = Date.UTC(
+      parts.year,
+      parts.month - 1,
+      parts.day,
+      parts.hour,
+      parts.minute,
+      parts.second,
+    );
+    const sameDate =
+      parts.year === year && parts.month === month && parts.day === day;
+    return { instant, difference: represented - target, sameDate };
+  });
+  const afterGap = candidates
+    .filter((candidate) => candidate.sameDate && candidate.difference > 0)
+    .sort((a, b) => a.difference - b.difference)[0];
+  const nearest = candidates.sort(
+    (a, b) => Math.abs(a.difference) - Math.abs(b.difference),
+  )[0];
+  return new Date((afterGap ?? nearest).instant).toISOString();
 }
 
 function localDateTime(instant: Date, timezone: string) {

@@ -118,6 +118,15 @@ describe("expansão semanal", () => {
       "2026-03-13T13:00:00.000Z",
     ]);
   });
+
+  it("avança para o primeiro horário válido quando a hora local não existe", () => {
+    const instant = zonedDateTimeToIso(
+      "2026-03-08",
+      "02:30",
+      "America/New_York",
+    );
+    expect(instant).toBe("2026-03-08T07:30:00.000Z");
+  });
 });
 
 describe("intervalos e calendário", () => {
