@@ -1793,6 +1793,14 @@ a:focus-visible {
   z-index: 1;
 }
 
+.auth-logo {
+  display: block;
+  height: auto;
+  justify-self: center;
+  max-width: 100%;
+  width: 10rem;
+}
+
 .sign-in-footer {
   align-self: end;
   color: var(--theme-auth-muted);

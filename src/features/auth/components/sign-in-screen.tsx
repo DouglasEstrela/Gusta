@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
@@ -136,6 +137,14 @@ export function SignInScreen({
         ref={cardRef}
       >
         <div className="sign-in-content">
+          <Image
+            alt="Gusta"
+            className="auth-logo"
+            height={86}
+            priority
+            src="/gusta-logo.svg"
+            width={350}
+          />
           <div aria-label="Acesso à conta" className="auth-tabs" role="tablist">
             <button
               aria-controls="auth-form-panel"
