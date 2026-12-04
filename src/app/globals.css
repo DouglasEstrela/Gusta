@@ -218,10 +218,10 @@ button {
 
 .reward-header-summary {
   align-items: center;
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: var(--theme-radius-base);
-  color: var(--theme-surface-text);
+  color: var(--theme-reward-accent);
   display: flex;
   font-size: calc(0.875rem + 3px);
   height: 2.75rem;
@@ -237,7 +237,7 @@ button {
 
 .reward-header-summary a {
   align-items: center;
-  color: var(--theme-surface-text);
+  color: var(--theme-reward-accent);
   display: flex;
   gap: calc(var(--theme-spacing-base) * 1.5);
   text-decoration: none;
@@ -245,7 +245,7 @@ button {
 }
 
 .app-content:has(.home-page) .reward-header-summary a {
-  color: var(--theme-surface-text);
+  color: var(--theme-reward-accent);
 }
 
 .profile-menu {
