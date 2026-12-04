@@ -42,3 +42,5 @@
 - Migration cria `events` com RLS e policies por usuário.
 - A primeira ocorrência é mantida; `recurrence_until` inclui o dia informado.
 - Ao editar, os horários e a série passam a usar o fuso atual do perfil.
+
+- Metas: `goals` e `goal_milestones` usam RLS; o usuário escolhe o horizonte, o atraso considera a data local do perfil e a conclusão é manual.
