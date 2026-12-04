@@ -206,7 +206,7 @@ button {
 }
 
 .mobile-navigation-list {
-  background: var(--theme-background);
+  background: var(--theme-navigation-background);
   border: 1px solid var(--theme-border);
   left: 0;
   max-height: 75dvh;
@@ -1684,7 +1684,7 @@ a:focus-visible {
   }
 
   .app-sidebar {
-    background: var(--theme-background);
+    background: var(--theme-navigation-background);
     border-right: 1px solid var(--theme-border);
     display: block;
     flex: 0 0 16rem;
