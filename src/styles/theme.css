@@ -16,8 +16,8 @@
   --theme-spacing-base: 0.25rem;
 
   /* Paleta da autenticação baseada no protótipo de entrada. */
-  --theme-auth-background: #eaf2ff;
-  --theme-auth-surface: #f8f9f3;
+  --theme-auth-background: #f3f5f0;
+  --theme-auth-surface: #fcfcf9;
   --theme-auth-text: #28372c;
   --theme-auth-muted: #59675b;
   --theme-auth-border: #dce3d2;
