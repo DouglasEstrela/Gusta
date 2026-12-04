@@ -36,3 +36,9 @@
 
 - A semana das tarefas concluídas vai de segunda a domingo no fuso do perfil.
 - A caixa inicial conta apenas tarefas pendentes; perfil sem fuso válido usa `America/Sao_Paulo`.
+
+## Agenda
+
+- Migration cria `events` com RLS e policies por usuário.
+- A primeira ocorrência é mantida; `recurrence_until` inclui o dia informado.
+- Ao editar, os horários e a série passam a usar o fuso atual do perfil.
