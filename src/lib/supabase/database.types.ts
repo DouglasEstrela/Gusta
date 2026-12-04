@@ -274,6 +274,150 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_config: {
+        Row: {
+          cron_secret: string;
+          id: number;
+          vapid_private: string;
+          vapid_public: string;
+          vapid_subject: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cron_secret: string;
+          id: number;
+          vapid_private: string;
+          vapid_public: string;
+          vapid_subject: string;
+        };
+        Update: {
+          cron_secret?: string;
+          id?: number;
+          vapid_private?: string;
+          vapid_public?: string;
+          vapid_subject?: string;
+        };
+        Relationships: [];
+      };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          endpoint: string;
+          id: string;
+          p256dh: string;
+          updated_at: string;
+          user_agent: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          endpoint: string;
+          id?: string;
+          p256dh: string;
+          updated_at?: string;
+          user_agent?: string | null;
+          user_id?: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          endpoint?: string;
+          id?: string;
+          p256dh?: string;
+          updated_at?: string;
+          user_agent?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      reminder_events: {
+        Row: {
+          created_at: string;
+          fired_at: string;
+          id: string;
+          read_at: string | null;
+          reminder_id: string | null;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          fired_at?: string;
+          id?: string;
+          read_at?: string | null;
+          reminder_id?: string | null;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          fired_at?: string;
+          id?: string;
+          read_at?: string | null;
+          reminder_id?: string | null;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reminder_events_reminder_id_fkey";
+            columns: ["reminder_id"];
+            isOneToOne: false;
+            referencedRelation: "reminders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      reminders: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          id: string;
+          last_fired_at: string | null;
+          next_fire_at: string | null;
+          remind_at: string;
+          repeat: string;
+          timezone: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          id?: string;
+          last_fired_at?: string | null;
+          next_fire_at?: string | null;
+          remind_at: string;
+          repeat?: string;
+          timezone: string;
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          id?: string;
+          last_fired_at?: string | null;
+          next_fire_at?: string | null;
+          remind_at?: string;
+          repeat?: string;
+          timezone?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       reward_events: {
         Row: {
           cap_group: string;
@@ -589,8 +733,28 @@ export type Database = {
         };
         Returns: undefined;
       };
+      claim_due_reminders: { Args: { p_limit?: number }; Returns: Json };
       equip_item: { Args: { p_item_id: string }; Returns: string };
+      get_push_config: { Args: Record<PropertyKey, never>; Returns: Json };
+      next_occurrence: {
+        Args: {
+          p_after: string;
+          p_base: string;
+          p_repeat: string;
+          p_tz: string;
+        };
+        Returns: string;
+      };
       purchase_item: { Args: { p_item_id: string }; Returns: string };
+      save_push_subscription: {
+        Args: {
+          p_auth: string;
+          p_endpoint: string;
+          p_p256dh: string;
+          p_user_agent: string;
+        };
+        Returns: string;
+      };
       unequip_category: { Args: { p_category: string }; Returns: string };
     };
     Enums: {
