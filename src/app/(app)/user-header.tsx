@@ -10,11 +10,11 @@ export async function UserHeader() {
   }
 
   return (
-    <header>
+    <div className="user-header">
       <p>{user.displayName}</p>
       <form action={signOut}>
         <button type="submit">Sair</button>
       </form>
-    </header>
+    </div>
   );
 }

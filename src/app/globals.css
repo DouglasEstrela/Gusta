@@ -73,13 +73,13 @@ button {
   padding: calc(var(--theme-spacing-base) * 3);
 }
 
-.app-header > header {
+.user-header {
   align-items: center;
   display: flex;
   gap: calc(var(--theme-spacing-base) * 3);
 }
 
-.app-header > header p {
+.user-header p {
   margin: 0;
 }
 
