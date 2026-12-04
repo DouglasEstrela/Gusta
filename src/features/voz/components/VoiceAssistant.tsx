@@ -134,7 +134,6 @@ export function VoiceAssistant() {
             <rect width="4" height="8" x="10" y="9" rx="2" />
           </svg>
         </button>
-        <span className="voice-assistant-label">Assistente de voz</span>
       </div>
       <dialog
         ref={dialog}

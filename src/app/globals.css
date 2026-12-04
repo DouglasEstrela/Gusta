@@ -59,8 +59,8 @@ button {
 
 .voice-assistant-trigger {
   align-items: center;
-  background: var(--theme-action);
-  border: 1px solid var(--theme-action);
+  background: var(--theme-voice-launcher);
+  border: 1px solid var(--theme-voice-launcher);
   border-radius: 50%;
   color: var(--theme-surface);
   display: grid;
@@ -71,23 +71,12 @@ button {
 }
 
 .voice-assistant-trigger:hover {
-  background: var(--theme-action-hover);
+  background: var(--theme-voice-launcher);
 }
 
 .voice-assistant-trigger svg {
   height: 1.5rem;
   width: 1.5rem;
-}
-
-.voice-assistant-label {
-  background: var(--theme-action);
-  border-radius: var(--theme-radius-base);
-  color: var(--theme-surface);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: calc(var(--theme-spacing-base) * 1.5)
-    calc(var(--theme-spacing-base) * 2);
-  white-space: nowrap;
 }
 
 .voice-dialog::backdrop {
