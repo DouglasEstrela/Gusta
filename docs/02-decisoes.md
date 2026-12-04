@@ -44,3 +44,6 @@
 - Ao editar, os horários e a série passam a usar o fuso atual do perfil.
 
 - Metas: `goals` e `goal_milestones` usam RLS; o usuário escolhe o horizonte, o atraso considera a data local do perfil e a conclusão é manual.
+
+- Hábitos e autocuidado: criadas `habits`, `habit_checkins` e `selfcare_logs`, com RLS por usuário e limites validados no servidor.
+- A semana dos hábitos vai de segunda ao dia selecionado; dias futuros não entram no resumo parcial.
