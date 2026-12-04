@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  agentRules: false,
   cacheComponents: true,
+  experimental: {
+    agentUpgrade: false,
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
