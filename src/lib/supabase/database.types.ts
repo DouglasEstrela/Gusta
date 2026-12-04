@@ -1,4 +1,4 @@
-export type Json =
+﻿export type Json =
   | string
   | number
   | boolean
@@ -39,6 +39,49 @@ export type Database = {
         };
         Relationships: [];
       };
+      tasks: {
+        Row: {
+          completed_at: string | null;
+          created_at: string;
+          due_date: string | null;
+          due_time: string | null;
+          id: string;
+          notes: string | null;
+          quadrant: Database["public"]["Enums"]["task_quadrant"] | null;
+          status: Database["public"]["Enums"]["task_status"];
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_at?: string | null;
+          created_at?: string;
+          due_date?: string | null;
+          due_time?: string | null;
+          id?: string;
+          notes?: string | null;
+          quadrant?: Database["public"]["Enums"]["task_quadrant"] | null;
+          status?: Database["public"]["Enums"]["task_status"];
+          title: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          completed_at?: string | null;
+          created_at?: string;
+          due_date?: string | null;
+          due_time?: string | null;
+          id?: string;
+          notes?: string | null;
+          quadrant?: Database["public"]["Enums"]["task_quadrant"] | null;
+          status?: Database["public"]["Enums"]["task_status"];
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -47,7 +90,8 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      task_quadrant: "fazer_agora" | "planejar" | "delegar" | "eliminar";
+      task_status: "pending" | "done";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -174,6 +218,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      task_quadrant: ["fazer_agora", "planejar", "delegar", "eliminar"],
+      task_status: ["pending", "done"],
+    },
   },
 } as const;
