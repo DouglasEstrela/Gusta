@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import type { ReactNode } from "react";
 import type { AuthActionState } from "@/features/auth/types";
 
-type AuthAction = (
+export type AuthAction = (
   state: AuthActionState,
   formData: FormData,
 ) => Promise<AuthActionState>;
@@ -24,7 +24,7 @@ type AuthFormProps = {
   submitLabel: string;
   pendingLabel: string;
   next?: string;
-  beforeSubmit?: ReactNode;
+  afterSubmit?: ReactNode;
 };
 
 export function AuthForm({
@@ -34,7 +34,7 @@ export function AuthForm({
   submitLabel,
   pendingLabel,
   next,
-  beforeSubmit,
+  afterSubmit,
 }: AuthFormProps) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
   const [visiblePasswords, setVisiblePasswords] = useState<string[]>([]);
@@ -96,11 +96,11 @@ export function AuthForm({
         {state.ok ? <p role="status">{successMessage}</p> : null}
       </div>
 
-      {beforeSubmit}
-
       <button disabled={pending} type="submit">
         {pending ? pendingLabel : submitLabel}
       </button>
+
+      {afterSubmit}
     </form>
   );
 }

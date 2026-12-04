@@ -16,17 +16,20 @@
   --theme-spacing-base: 0.25rem;
 
   /* Paleta da autenticação baseada no protótipo de entrada. */
-  --theme-auth-background: #f4f7ff;
-  --theme-auth-surface: #ffffff;
-  --theme-auth-text: #12234b;
-  --theme-auth-muted: #536582;
-  --theme-auth-border: #d5e1ff;
-  --theme-auth-tab: #eaf1ff;
-  --theme-auth-tab-active: #ffffff;
+  --theme-auth-background: #edf4f6;
+  --theme-auth-surface: #f9fcfc;
+  --theme-auth-text: #173345;
+  --theme-auth-muted: #536b78;
+  --theme-auth-border: #d7e5e9;
+  --theme-auth-tab: #e7f0f3;
+  --theme-auth-tab-active: #f5fafb;
   --theme-auth-primary: #2454e8;
-  --theme-auth-submit: #0e9f6e;
-  --theme-auth-submit-hover: #0b835b;
-  --theme-auth-on-submit: #ffffff;
+  --theme-auth-submit: #16a36a;
+  --theme-auth-submit-hover: #12895a;
+  --theme-auth-on-submit: #f7fbfa;
+  --theme-auth-font:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
