@@ -16,13 +16,13 @@
   --theme-spacing-base: 0.25rem;
 
   /* Paleta da autenticação baseada no protótipo de entrada. */
-  --theme-auth-background: #edf4f6;
-  --theme-auth-surface: #f9fcfc;
-  --theme-auth-text: #173345;
-  --theme-auth-muted: #536b78;
-  --theme-auth-border: #d7e5e9;
-  --theme-auth-tab: #e7f0f3;
-  --theme-auth-tab-active: #f5fafb;
+  --theme-auth-background: #eaf2dd;
+  --theme-auth-surface: #f8f9f3;
+  --theme-auth-text: #28372c;
+  --theme-auth-muted: #59675b;
+  --theme-auth-border: #dce3d2;
+  --theme-auth-tab: #edf1e7;
+  --theme-auth-tab-active: #fbfcf8;
   --theme-auth-primary: #2454e8;
   --theme-auth-submit: #16a36a;
   --theme-auth-submit-hover: #12895a;

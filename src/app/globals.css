@@ -1759,13 +1759,7 @@ a:focus-visible {
 
 .sign-in-page {
   align-items: center;
-  background:
-    radial-gradient(
-      circle at 5% 8%,
-      color-mix(in srgb, var(--theme-auth-primary) 7%, transparent),
-      transparent 28rem
-    ),
-    var(--theme-auth-background);
+  background: var(--theme-auth-background);
   color: var(--theme-auth-text);
   display: grid;
   font-family: var(--theme-auth-font);
@@ -1778,9 +1772,9 @@ a:focus-visible {
 .sign-in-card {
   background: var(--theme-auth-surface);
   border: 1px solid var(--theme-auth-border);
-  border-radius: calc(var(--theme-radius-base) * 3);
-  box-shadow: 0 1.25rem 3rem
-    color-mix(in srgb, var(--theme-auth-text) 9%, transparent);
+  border-radius: calc(var(--theme-radius-base) * 2.5);
+  box-shadow: 0 0.5rem 1.5rem
+    color-mix(in srgb, var(--theme-auth-text) 5%, transparent);
   display: grid;
   gap: calc(var(--theme-spacing-base) * 4);
   grid-row: 2;
@@ -1834,8 +1828,8 @@ a:focus-visible {
 
 .auth-tabs button.is-active {
   background: var(--theme-auth-tab-active);
-  box-shadow: 0 0.15rem 0.5rem
-    color-mix(in srgb, var(--theme-auth-text) 12%, transparent);
+  box-shadow: 0 0.05rem 0.2rem
+    color-mix(in srgb, var(--theme-auth-text) 6%, transparent);
   color: var(--theme-auth-primary);
   font-weight: 700;
 }
@@ -1928,7 +1922,7 @@ a:focus-visible {
     var(--theme-auth-surface)
   );
   border: 1px solid var(--theme-auth-border);
-  border-radius: calc(var(--theme-radius-base) * 1.5);
+  border-radius: calc(var(--theme-radius-base) * 1.25);
   color: var(--theme-auth-text);
   min-height: 3.1rem;
   min-width: 0;
@@ -1998,8 +1992,8 @@ a:focus-visible {
   background: var(--theme-auth-submit);
   border: 0;
   border-radius: calc(var(--theme-radius-base) * 2.25);
-  box-shadow: 0 0.5rem 1.2rem
-    color-mix(in srgb, var(--theme-auth-submit) 25%, transparent);
+  box-shadow: 0 0.25rem 0.75rem
+    color-mix(in srgb, var(--theme-auth-submit) 12%, transparent);
   color: var(--theme-auth-on-submit);
   font-size: 1.125rem;
   font-weight: 700;
