@@ -9,7 +9,7 @@ import {
   type TaskActionState,
 } from "@/features/tarefas/actions";
 import { deadlineLabel, isOverdue } from "@/features/tarefas/dates";
-import { quadrants } from "@/features/tarefas/quadrants";
+import { quadrantName, quadrants } from "@/features/tarefas/quadrants";
 import type { Task } from "@/features/tarefas/queries";
 
 const initialState: TaskActionState = { ok: false };
@@ -18,10 +18,12 @@ export function TaskItem({
   task,
   timezone,
   returnTo = "/tarefas",
+  showQuadrant = false,
 }: {
   task: Task;
   timezone: string;
   returnTo?: string;
+  showQuadrant?: boolean;
 }) {
   const [doneState, doneAction, donePending] = useActionState(
     setTaskDone,
@@ -76,6 +78,7 @@ export function TaskItem({
             {dueLabel}
           </p>
         )}
+        {showQuadrant && <p>{quadrantName(task.quadrant)}</p>}
         {task.notes && <p>{task.notes}</p>}
         <div className="task-item-links">
           <Link
