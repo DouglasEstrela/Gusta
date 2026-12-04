@@ -80,15 +80,19 @@ export async function signUp(
     return validationState(parsed.error);
   }
 
-  const supabase = await createClient();
-  await supabase.auth.signUp({
-    email: parsed.data.email,
-    password: parsed.data.password,
-    options: {
-      data: { display_name: parsed.data.displayName },
-      emailRedirectTo: confirmationUrl("/"),
-    },
-  });
+  try {
+    const supabase = await createClient();
+    await supabase.auth.signUp({
+      email: parsed.data.email,
+      password: parsed.data.password,
+      options: {
+        data: { display_name: parsed.data.displayName },
+        emailRedirectTo: confirmationUrl("/"),
+      },
+    });
+  } catch {
+    // Mantém a mesma resposta para não revelar se o e-mail está cadastrado.
+  }
 
   // A resposta não distingue e-mails novos, cadastrados ou indisponibilidade.
   return { ok: true };
@@ -107,19 +111,30 @@ export async function signIn(
     return validationState(parsed.error);
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signInWithPassword(parsed.data);
 
-  if (error) {
-    return { ok: false, formError: mapAuthError(error) };
+    if (error) {
+      return { ok: false, formError: mapAuthError(error) };
+    }
+  } catch {
+    return {
+      ok: false,
+      formError: "Não foi possível entrar agora. Tente novamente em instantes.",
+    };
   }
 
   redirect(safeRedirect(readField(formData, "proximo")));
 }
 
 export async function signOut() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  try {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  } catch {
+    // O destino não expõe detalhes internos da autenticação.
+  }
   redirect("/entrar");
 }
 
@@ -135,10 +150,14 @@ export async function requestPasswordReset(
     return validationState(parsed.error);
   }
 
-  const supabase = await createClient();
-  await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: confirmationUrl("/redefinir-senha"),
-  });
+  try {
+    const supabase = await createClient();
+    await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+      redirectTo: confirmationUrl("/redefinir-senha"),
+    });
+  } catch {
+    // A resposta permanece igual para endereços cadastrados e não cadastrados.
+  }
 
   return { ok: true };
 }
@@ -156,13 +175,20 @@ export async function updatePassword(
     return validationState(parsed.error);
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.updateUser({
-    password: parsed.data.password,
-  });
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.updateUser({
+      password: parsed.data.password,
+    });
 
-  if (error) {
-    return { ok: false, formError: mapAuthError(error) };
+    if (error) {
+      return { ok: false, formError: mapAuthError(error) };
+    }
+  } catch {
+    return {
+      ok: false,
+      formError: "Não foi possível atualizar a senha agora. Tente novamente.",
+    };
   }
 
   redirect("/");

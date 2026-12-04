@@ -5,9 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 export const getCurrentUser = cache(async () => {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
-  const userId = data.claims?.sub;
+  const userId = data?.claims?.sub;
 
-  if (error || !userId) {
+  if (error || !data?.claims || !userId) {
     return null;
   }
 

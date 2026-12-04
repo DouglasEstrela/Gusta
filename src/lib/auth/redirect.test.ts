@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeRedirect } from "@/lib/auth/redirect";
+import { safeRedirect } from "./redirect";
 
 describe("safeRedirect", () => {
   it("aceita caminhos internos absolutos", () => {

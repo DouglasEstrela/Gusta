@@ -34,19 +34,17 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  let claims: Awaited<
-    ReturnType<typeof supabase.auth.getClaims>
-  >["data"]["claims"] = null;
+  let userId: string | null = null;
 
   try {
     const result = await supabase.auth.getClaims();
-    claims = result.data.claims;
+    userId = result.data?.claims?.sub ?? null;
   } catch {
-    claims = null;
+    userId = null;
   }
 
   const pathname = request.nextUrl.pathname;
-  const isAuthenticated = Boolean(claims?.sub);
+  const isAuthenticated = Boolean(userId);
 
   if (!isAuthenticated && !isPublicRoute(pathname)) {
     const destination = new URL("/entrar", request.url);
