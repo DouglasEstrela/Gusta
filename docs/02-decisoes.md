@@ -53,3 +53,6 @@
 
 - Carga de atividades: pesos, capacidade de referência e faixas ficam centralizados em `src/features/carga/config.ts`; a semana usa os sete dias a partir da data selecionada, eventos recorrentes seguem a expansão semanal da Agenda e eventos que cruzam dias têm sua duração dividida pelo fuso do perfil.
 - Gamificação: o teto diário é serializado por usuário/grupo no banco para evitar concessões concorrentes acima do limite; falhas dos triggers são registradas como aviso sem bloquear a ação original.
+- Loja: compra, equipamento e remoção são executados apenas pelas funções SECURITY DEFINER do banco; as tabelas não permitem escrita direta pelo usuário.
+- O catálogo é semeado por migration com 14 itens e os preços definidos no escopo; avatares, molduras e títulos usam símbolos/texto até o redesign.
+- `sort_order` preserva a ordem dos itens no pedido; `user_items` e `user_equipped` incluem `created_at` para cumprir o padrão de auditoria do `AGENTS.md`.

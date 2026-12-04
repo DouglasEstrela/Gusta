@@ -1,6 +1,11 @@
 import { redirect } from "next/navigation";
 import { signOut } from "@/features/auth/actions";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import {
+  getEquippedIdentity,
+  type EquippedIdentity,
+} from "@/features/loja/queries";
+import { Identity } from "@/features/loja/components/identity";
 
 export async function UserHeader() {
   const user = await getCurrentUser();
@@ -9,9 +14,16 @@ export async function UserHeader() {
     redirect("/entrar?proximo=%2F");
   }
 
+  let equipped: EquippedIdentity | null = null;
+  try {
+    equipped = await getEquippedIdentity();
+  } catch {
+    // A falha da loja não deve ocultar o cabeçalho da conta.
+  }
+
   return (
     <div className="user-header">
-      <p>{user.displayName}</p>
+      <Identity displayName={user.displayName} equipped={equipped} />
       <form action={signOut}>
         <button type="submit">Sair</button>
       </form>
