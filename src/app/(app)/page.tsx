@@ -14,6 +14,7 @@ import { HomeSelfcare } from "@/features/autocuidado/components/home-selfcare";
 import { HomeDiary } from "@/features/diario/components/home-diary";
 import { HomeWorkload } from "@/features/carga/components/home-workload";
 import { HomeRewards } from "@/features/recompensas/components/home-rewards";
+import { HomeUpcomingReminders } from "@/features/alarmes/components/home-upcoming-reminders";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -49,6 +50,11 @@ export default function HomePage() {
       <Suspense fallback={<p>Carregando...</p>}>
         <HomeErrorBoundary>
           <HomeUpcomingEvents />
+        </HomeErrorBoundary>
+      </Suspense>
+      <Suspense fallback={<p>Carregando...</p>}>
+        <HomeErrorBoundary>
+          <HomeUpcomingReminders />
         </HomeErrorBoundary>
       </Suspense>
       <Suspense fallback={<p>Carregando...</p>}>
