@@ -5,12 +5,19 @@ import { AuthForm, type AuthField } from "@/features/auth/components/auth-form";
 import { safeRedirect } from "@/lib/auth/redirect";
 
 const fields: AuthField[] = [
-  { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
+  {
+    name: "email",
+    label: "E-mail",
+    type: "email",
+    autoComplete: "email",
+    placeholder: "voce@email.com",
+  },
   {
     name: "password",
     label: "Senha",
     type: "password",
     autoComplete: "current-password",
+    placeholder: "Sua senha",
   },
 ];
 
@@ -31,25 +38,37 @@ async function SignInPageContent({ searchParams }: SignInPageProps) {
   const next = safeRedirect(params.proximo);
 
   return (
-    <>
-      <h1>Entrar</h1>
-      {params.erro === "link-invalido" ? (
-        <p role="alert">Este link expirou ou não é válido. Solicite outro.</p>
-      ) : null}
-      <AuthForm
-        action={signIn}
-        fields={fields}
-        next={next}
-        pendingLabel="Entrando…"
-        submitLabel="Entrar"
-        successMessage=""
-      />
-      <p>
-        <Link href="/esqueci-senha">Esqueci minha senha</Link>
-      </p>
-      <p>
-        Ainda não tem uma conta? <Link href="/cadastro">Cadastre-se</Link>
-      </p>
-    </>
+    <div className="sign-in-page">
+      <section aria-labelledby="sign-in-title" className="sign-in-card">
+        <nav aria-label="Acesso à conta" className="auth-tabs">
+          <Link aria-current="page" href="/entrar">
+            Entrar
+          </Link>
+          <Link href="/cadastro">Criar conta</Link>
+        </nav>
+        <h1 id="sign-in-title">Que bom te ver de volta</h1>
+        <p className="sign-in-description">
+          Entre para continuar cuidando da sua rotina e do seu bem-estar.
+        </p>
+        {params.erro === "link-invalido" ? (
+          <p className="sign-in-error" role="alert">
+            Este link expirou ou não é válido. Solicite outro.
+          </p>
+        ) : null}
+        <AuthForm
+          action={signIn}
+          beforeSubmit={
+            <Link className="auth-forgot-link" href="/esqueci-senha">
+              Esqueci a senha
+            </Link>
+          }
+          fields={fields}
+          next={next}
+          pendingLabel="Entrando…"
+          submitLabel="Entrar"
+          successMessage=""
+        />
+      </section>
+    </div>
   );
 }

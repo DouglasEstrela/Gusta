@@ -1756,3 +1756,184 @@ a:focus-visible {
 .reminder-page li {
   overflow-wrap: anywhere;
 }
+
+.sign-in-page {
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 5% 8%,
+      color-mix(in srgb, var(--theme-auth-primary) 7%, transparent),
+      transparent 28rem
+    ),
+    var(--theme-auth-background);
+  color: var(--theme-auth-text);
+  display: grid;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+.sign-in-card {
+  background: var(--theme-auth-surface);
+  border: 1px solid var(--theme-auth-border);
+  border-radius: calc(var(--theme-radius-base) * 3);
+  box-shadow: 0 1.25rem 3rem
+    color-mix(in srgb, var(--theme-auth-text) 9%, transparent);
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  max-width: 29rem;
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  width: 100%;
+}
+
+.auth-tabs {
+  background: var(--theme-auth-tab);
+  border: 1px solid
+    color-mix(in srgb, var(--theme-auth-border) 75%, transparent);
+  border-radius: calc(var(--theme-radius-base) * 1.5);
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 1.5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: calc(var(--theme-spacing-base) * 1.25);
+}
+
+.auth-tabs a {
+  align-items: center;
+  border-radius: var(--theme-radius-base);
+  color: var(--theme-auth-muted);
+  display: flex;
+  justify-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.auth-tabs a[aria-current="page"] {
+  background: var(--theme-auth-tab-active);
+  box-shadow: 0 0.15rem 0.5rem
+    color-mix(in srgb, var(--theme-auth-text) 12%, transparent);
+  color: var(--theme-auth-primary);
+  font-weight: 700;
+}
+
+.sign-in-card h1 {
+  font-size: clamp(1.6rem, 5vw, 1.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: calc(var(--theme-spacing-base) * 2) 0 0;
+}
+
+.sign-in-description {
+  color: var(--theme-auth-muted);
+  line-height: 1.55;
+  margin: calc(var(--theme-spacing-base) * -3) 0 0;
+}
+
+.sign-in-error {
+  color: var(--theme-error);
+  margin: 0;
+}
+
+.sign-in-card form {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 4);
+  min-width: 0;
+}
+
+.sign-in-card form > div:has(> label) {
+  display: grid;
+  gap: calc(var(--theme-spacing-base) * 2);
+  min-width: 0;
+}
+
+.sign-in-card form label {
+  color: var(--theme-auth-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sign-in-card form > div:has(> label) > div {
+  align-items: center;
+  display: flex;
+  gap: calc(var(--theme-spacing-base) * 2);
+  min-width: 0;
+}
+
+.sign-in-card form input {
+  background: var(--theme-auth-surface);
+  border: 1px solid var(--theme-auth-border);
+  border-radius: calc(var(--theme-radius-base) * 1.5);
+  color: var(--theme-auth-text);
+  flex: 1 1 auto;
+  min-height: 3.1rem;
+  min-width: 0;
+  padding: 0 calc(var(--theme-spacing-base) * 3);
+  width: 100%;
+}
+
+.sign-in-card form input::placeholder {
+  color: color-mix(
+    in srgb,
+    var(--theme-auth-muted) 65%,
+    var(--theme-auth-surface)
+  );
+  opacity: 1;
+}
+
+.sign-in-card form input:focus-visible,
+.sign-in-card form button:focus-visible,
+.auth-tabs a:focus-visible,
+.auth-forgot-link:focus-visible {
+  outline: 2px solid var(--theme-auth-primary);
+  outline-offset: 2px;
+}
+
+.sign-in-card form input[aria-invalid="true"] {
+  border-color: var(--theme-error);
+}
+
+.sign-in-card form > div:has(> label) button {
+  background: transparent;
+  border: 0;
+  color: var(--theme-auth-muted);
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  padding-inline: calc(var(--theme-spacing-base) * 2);
+}
+
+.sign-in-card form [aria-live] {
+  color: var(--theme-error);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.sign-in-card form [aria-live] p {
+  margin: 0;
+}
+
+.auth-forgot-link {
+  color: var(--theme-auth-primary);
+  font-size: 0.9rem;
+  justify-self: end;
+  text-decoration: none;
+}
+
+.sign-in-card form > button[type="submit"] {
+  background: var(--theme-auth-submit);
+  border: 0;
+  border-radius: calc(var(--theme-radius-base) * 1.5);
+  box-shadow: 0 0.5rem 1.2rem
+    color-mix(in srgb, var(--theme-auth-submit) 25%, transparent);
+  color: var(--theme-auth-on-submit);
+  font-weight: 700;
+  min-height: 3.15rem;
+  padding: calc(var(--theme-spacing-base) * 3);
+}
+
+.sign-in-card form > button[type="submit"]:hover:not(:disabled) {
+  background: var(--theme-auth-submit-hover);
+}
+
+.sign-in-card form > button[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}

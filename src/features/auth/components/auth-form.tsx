@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import type { ReactNode } from "react";
 import type { AuthActionState } from "@/features/auth/types";
 
 type AuthAction = (
@@ -13,6 +14,7 @@ export type AuthField = {
   label: string;
   type: "email" | "password" | "text";
   autoComplete: string;
+  placeholder?: string;
 };
 
 type AuthFormProps = {
@@ -22,6 +24,7 @@ type AuthFormProps = {
   submitLabel: string;
   pendingLabel: string;
   next?: string;
+  beforeSubmit?: ReactNode;
 };
 
 export function AuthForm({
@@ -31,6 +34,7 @@ export function AuthForm({
   submitLabel,
   pendingLabel,
   next,
+  beforeSubmit,
 }: AuthFormProps) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
   const [visiblePasswords, setVisiblePasswords] = useState<string[]>([]);
@@ -62,6 +66,7 @@ export function AuthForm({
                 aria-invalid={Boolean(error)}
                 id={field.name}
                 name={field.name}
+                placeholder={field.placeholder}
                 required
                 type={
                   field.type === "password" && visible ? "text" : field.type
@@ -90,6 +95,8 @@ export function AuthForm({
         {state.formError ? <p role="alert">{state.formError}</p> : null}
         {state.ok ? <p role="status">{successMessage}</p> : null}
       </div>
+
+      {beforeSubmit}
 
       <button disabled={pending} type="submit">
         {pending ? pendingLabel : submitLabel}
