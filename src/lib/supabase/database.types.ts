@@ -384,6 +384,43 @@ export type Database = {
         };
         Relationships: [];
       };
+      shop_items: {
+        Row: {
+          asset: string;
+          category: string;
+          description: string | null;
+          id: string;
+          is_active: boolean;
+          item_key: string;
+          name: string;
+          price: number;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          asset: string;
+          category: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          item_key: string;
+          name: string;
+          price: number;
+          sort_order?: number;
+        };
+        Update: {
+          asset?: string;
+          category?: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          item_key?: string;
+          name?: string;
+          price?: number;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
       tasks: {
         Row: {
           completed_at: string | null;
@@ -427,6 +464,95 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_equipped: {
+        Row: {
+          avatar_item_id: string | null;
+          created_at: string;
+          frame_item_id: string | null;
+          title_item_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_item_id?: string | null;
+          created_at?: string;
+          frame_item_id?: string | null;
+          title_item_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          avatar_item_id?: string | null;
+          created_at?: string;
+          frame_item_id?: string | null;
+          title_item_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_equipped_avatar_item_id_fkey";
+            columns: ["avatar_item_id"];
+            isOneToOne: false;
+            referencedRelation: "shop_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_equipped_frame_item_id_fkey";
+            columns: ["frame_item_id"];
+            isOneToOne: false;
+            referencedRelation: "shop_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "user_equipped_title_item_id_fkey";
+            columns: ["title_item_id"];
+            isOneToOne: false;
+            referencedRelation: "shop_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      user_items: {
+        Row: {
+          created_at: string;
+          id: string;
+          item_id: string;
+          price_paid: number;
+          purchased_at: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          item_id: string;
+          price_paid: number;
+          purchased_at?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          item_id?: string;
+          price_paid?: number;
+          purchased_at?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_items_item_id_fkey";
+            columns: ["item_id"];
+            isOneToOne: false;
+            referencedRelation: "shop_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_rewards: {
         Row: {
           coins: number;
@@ -463,6 +589,9 @@ export type Database = {
         };
         Returns: undefined;
       };
+      equip_item: { Args: { p_item_id: string }; Returns: string };
+      purchase_item: { Args: { p_item_id: string }; Returns: string };
+      unequip_category: { Args: { p_category: string }; Returns: string };
     };
     Enums: {
       task_quadrant: "fazer_agora" | "planejar" | "delegar" | "eliminar";
